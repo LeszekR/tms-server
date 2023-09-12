@@ -1,8 +1,18 @@
 spring:
+  jackson.serialization:
+    write-dates-as-timestamps: false
   datasource:
     url: "jdbc:postgresql://${embedded.postgresql.host}:${embedded.postgresql.port}/${embedded.postgresql.schema}"
     username: ${embedded.postgresql.user}
     password: ${embedded.postgresql.password}
-  jpa.database-platform: org.hibernate.dialect.PostgreSQLDialect
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+      naming-strategy: spring.jpa.hibernate.naming.physical-strategy
   liquibase:
     change-log: classpath:db/test_changelog/test.changelog.xml
+springdoc.swagger-ui.path: swagger-ui.html
+security:
+  origin: http://localhost:4200
+  secret: dummySecretForTestingPurposesThatNeedsToBeLongEnough
