@@ -1,1 +1,18 @@
+springdoc.swagger-ui.path: swagger-ui.html
+spring:
+  jackson.serialization:
+    write-dates-as-timestamps: false
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: SETME
+    password: SETME
+  jpa:
+    properties:
+      hibernate.dialect: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+      naming-strategy: spring.jpa.hibernate.naming.physical-strategy
+security:
+  origin: SETME
+  secret: SETME
 
