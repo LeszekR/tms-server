@@ -31,11 +31,11 @@ class ApiHelper {
     @Autowired
     private lateinit var tokenService: TokenService
 
-    fun getRequest(path: String, requestorRole: RolesDefinition? = null): ResultActions {
+    fun getRequest(path: String, requestorRole: RolesDefinition? = RolesDefinition.Employee): ResultActions {
         return makeCall(MockMvcRequestBuilders.get(path), requestorRole)
     }
 
-    fun postRequest(path: String, content: Any? = null, requestorRole: RolesDefinition? = null): ResultActions {
+    fun postRequest(path: String, content: Any? = null, requestorRole: RolesDefinition? = RolesDefinition.Employee): ResultActions {
         val call = MockMvcRequestBuilders.post(path)
         content?.let {
             val requestBody = if (content is String) content else objectMapper.writeValueAsString(content)
@@ -43,6 +43,10 @@ class ApiHelper {
         }
 
         return makeCall(call, requestorRole)
+    }
+
+    fun deleteRequest(path: String, requestorRole: RolesDefinition?= RolesDefinition.Employee): ResultActions {
+        return makeCall(MockMvcRequestBuilders.delete(path), requestorRole)
     }
 
     private fun makeCall(request: MockHttpServletRequestBuilder, requestorRole: RolesDefinition? = null): ResultActions {

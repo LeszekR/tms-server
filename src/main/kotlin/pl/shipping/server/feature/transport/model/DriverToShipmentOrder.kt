@@ -1,7 +1,6 @@
-package pl.shipping.server.feature.user.driver.model
+package pl.shipping.server.feature.transport.model
 
 import jakarta.persistence.*
-import pl.shipping.server.feature.transport.model.ShipmentOrder
 
 @Entity
 @Table(name = "zlec_kierowca")

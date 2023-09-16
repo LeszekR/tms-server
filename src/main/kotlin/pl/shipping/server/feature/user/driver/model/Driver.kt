@@ -14,7 +14,7 @@ data class Driver(
     @Column(name = "skasowany")
     val deleted: Boolean = false,
     @Column(name = "czas_ost_wykorz")
-    val lastUsed: LocalDateTime,
+    val lastUsed: LocalDateTime? = null,
     @Column(name = "uwagi")
     val comments: String? = null,
     @Column(name = "imie")
@@ -27,5 +27,5 @@ data class Driver(
     val drivingLicence: String,
     @ManyToOne(cascade = [CascadeType.ALL])
     @JoinColumn(name = "rodo_email_id")
-    val mailingHistory: MailingHistory
+    val mailingHistory: MailingHistory? = null
 )
