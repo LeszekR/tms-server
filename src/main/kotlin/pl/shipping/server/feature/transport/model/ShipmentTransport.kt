@@ -2,15 +2,13 @@ package pl.shipping.server.feature.transport.model
 
 import com.fasterxml.jackson.annotation.JsonIgnore
 import jakarta.persistence.*
-import org.hibernate.annotations.LazyToOne
-import org.hibernate.annotations.LazyToOneOption
 import java.time.LocalDate
 import java.time.LocalTime
 
 @Entity
 @Table(name = "zlecenie_trp")
-data class ShipmentTrp(
-    //todo what is trp?
+data class ShipmentTransport(
+
     @Id
     @Column(name = "nr_zlec_naszego")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -19,9 +17,8 @@ data class ShipmentTrp(
     @OneToOne(fetch = FetchType.LAZY)
     @MapsId
     @JoinColumn(name = "id_zlec")
-    @LazyToOne(LazyToOneOption.NO_PROXY)
     @JsonIgnore
-    val shipmentOrder: ShipmentOrder? = null,
+    val shipmentOrder: ShipmentOrder,
 
     @Column(name = "rynek")
     val market: String? = null,

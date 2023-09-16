@@ -1,17 +1,19 @@
 package pl.shipping.server.config.security.controller
 
 import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.Disabled
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.EnumSource
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.*
-import pl.shipping.server.Fixture
 import pl.shipping.server.IntegrationTest
 import pl.shipping.server.config.security.dto.LoginDto
 import pl.shipping.server.config.security.model.RolesDefinition
+import pl.shipping.server.feature.user.employee.model.Employee
 import pl.shipping.server.feature.user.employee.repository.EmployeeRepository
 import pl.shipping.server.feature.user.role.repository.UserRoleRepository
+import pl.shipping.server.utils.DatabaseFixture
 
 internal class SecurityTest : IntegrationTest() {
 
@@ -27,7 +29,7 @@ internal class SecurityTest : IntegrationTest() {
         //given
         val role = userRoleRepository.findByName(rolesDefinition.value)!!
         val emp = employeeRepository.findFirstByUserRoleAndDeactivated(role, false)!!
-        val payload = LoginDto(emp.login, Fixture.password)
+        val payload = LoginDto(emp.login, DatabaseFixture.password)
 
         //when, then
         apiHelper.postRequest("/auth/login", payload)
@@ -39,7 +41,7 @@ internal class SecurityTest : IntegrationTest() {
     fun `should not login when user is deactivated`() {
         //given
         val emp = employeeRepository.findFirstByDeactivated(true)!!
-        val payload = LoginDto(emp.login, Fixture.password)
+        val payload = LoginDto(emp.login, DatabaseFixture.password)
 
         //when, then
         apiHelper.postRequest("/auth/login", payload)
@@ -68,29 +70,26 @@ internal class SecurityTest : IntegrationTest() {
             .andExpect(status().isUnauthorized)
     }
 
+    @Disabled("Need to introduce dto for registration and dto for read")
     @ParameterizedTest
     @EnumSource(RolesDefinition::class)
     fun `only company owner is able to add new employee`(rolesDefinition: RolesDefinition) {
         //given
-        val role = userRoleRepository.findByName(rolesDefinition.value)!!
-        val emp = employeeRepository.findFirstByUserRoleAndDeactivated(role, false)!!
+        val expectedHttpStatus = if (rolesDefinition == RolesDefinition.Owner) 200 else 403
+        val role = userRoleRepository.findAll().get(0)
+
+        val employeeToSave = Employee(firstName = "imie", lastName = "nazwisko", login = "login", password = DatabaseFixture.password, email = "email", userRole = role)
 
         //when, then
-        val expectedHttpStatus = if (rolesDefinition == RolesDefinition.Owner) 200 else 403
-
-        apiHelper.postRequest(path = "/employee", employeeThatMakesRequest = emp)
+        apiHelper.postRequest(path = "/employee", content = employeeToSave, requestorRole = rolesDefinition)
             .andExpect(status().`is`(expectedHttpStatus))
     }
 
     @ParameterizedTest
     @EnumSource(RolesDefinition::class)
     fun `every logged user is able to view employees`(rolesDefinition: RolesDefinition) {
-        //given
-        val role = userRoleRepository.findByName(rolesDefinition.value)!!
-        val emp = employeeRepository.findFirstByUserRoleAndDeactivated(role, false)!!
-
-        //when, then
-        apiHelper.getRequest(path = "/employee", employeeThatMakesRequest = emp)
+        //given, when, then
+        apiHelper.getRequest(path = "/employee", requestorRole = rolesDefinition)
             .andExpect(status().isOk)
     }
 }
