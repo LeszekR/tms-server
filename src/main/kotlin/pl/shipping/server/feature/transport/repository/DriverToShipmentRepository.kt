@@ -1,6 +1,6 @@
-package pl.shipping.server.feature.user.driver.repository
+package pl.shipping.server.feature.transport.repository
 
 import org.springframework.data.jpa.repository.JpaRepository
-import pl.shipping.server.feature.user.driver.model.DriverToShipmentOrder
+import pl.shipping.server.feature.transport.model.DriverToShipmentOrder
 
 interface DriverToShipmentRepository: JpaRepository<DriverToShipmentOrder, Int>

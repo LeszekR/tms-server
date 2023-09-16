@@ -13,12 +13,14 @@ import pl.shipping.server.feature.money.model.InvoiceExchangeType
 import pl.shipping.server.feature.money.repository.CompanyBankRepository
 import pl.shipping.server.feature.money.repository.CurrencyRepository
 import pl.shipping.server.feature.money.repository.InvoiceExchangeTypeRepository
+import pl.shipping.server.feature.transport.repository.DriverToShipmentRepository
+import pl.shipping.server.feature.user.driver.model.Driver
 import pl.shipping.server.feature.user.driver.repository.DriverRepository
-import pl.shipping.server.feature.user.driver.repository.DriverToShipmentRepository
 import pl.shipping.server.feature.user.employee.model.Employee
 import pl.shipping.server.feature.user.employee.repository.EmployeeRepository
 import pl.shipping.server.feature.user.role.model.UserRole
 import pl.shipping.server.feature.user.role.repository.UserRoleRepository
+import java.time.LocalDateTime
 import java.util.stream.IntStream
 import java.util.stream.Stream
 
@@ -47,6 +49,7 @@ class DatabaseFixture(
         insertDeletedUser()
         insertCities()
         insertFinancialData()
+        insertDrivers()
     }
 
     fun prepareData() {
@@ -96,5 +99,14 @@ class DatabaseFixture(
             .forEach { currencyRepository.save(it) }
         companyBankRepository.save(CompanyBank(id = 2, name = "Citi"))
         invoiceExchangeTypeRepository.save(InvoiceExchangeType(name = "waluta"))
+    }
+
+    private fun insertDrivers() {
+        IntStream.rangeClosed(1, 2)
+            .mapToObj{
+                val deleted: Boolean = it % 2 > 0
+                Driver( deleted = deleted, lastUsed = LocalDateTime.now(), firstName = faker.name().firstName(), lastName = faker.name().lastName(), drivingLicence = "drivingLicense$it", document = "document$it")
+            }
+            .forEach { driverRepository.save(it) }
     }
 }

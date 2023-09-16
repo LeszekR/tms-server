@@ -66,7 +66,7 @@ internal class SecurityTest : IntegrationTest() {
     @Test
     fun `should forbid unauthenticated user to get data`() {
         //given, when, then
-        apiHelper.getRequest("/shipment/order")
+        apiHelper.getRequest("/shipment/order", requestorRole = null)
             .andExpect(status().isUnauthorized)
     }
 
