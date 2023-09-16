@@ -1,9 +1,6 @@
 package pl.shipping.server.feature.user.employee.controller
 
-import org.springframework.web.bind.annotation.GetMapping
-import org.springframework.web.bind.annotation.PostMapping
-import org.springframework.web.bind.annotation.RequestMapping
-import org.springframework.web.bind.annotation.RestController
+import org.springframework.web.bind.annotation.*
 import pl.shipping.server.config.security.annotations.AuthorizeOwner
 import pl.shipping.server.feature.user.employee.model.Employee
 import pl.shipping.server.feature.user.employee.service.EmployeeService
@@ -19,7 +16,13 @@ class EmployeeController(private val employeeService: EmployeeService) {
 
     @AuthorizeOwner
     @PostMapping
-    fun save(): String {
-        return "TODO, NOT IMPLEMENTED. CREATED FOR TESTING SECURITY"
+    fun save(@RequestBody employee: Employee): Employee {
+        return employeeService.save(employee)
+    }
+
+    @AuthorizeOwner
+    @DeleteMapping("{id}")
+    fun disable(@PathVariable id: Int) {
+        employeeService.disable(id)
     }
 }

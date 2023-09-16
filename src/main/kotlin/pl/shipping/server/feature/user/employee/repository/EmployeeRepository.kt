@@ -4,7 +4,7 @@ import org.springframework.data.jpa.repository.JpaRepository
 import pl.shipping.server.feature.user.employee.model.Employee
 import pl.shipping.server.feature.user.role.model.UserRole
 
-interface EmployeeRepository : JpaRepository<Employee, Long> {
+interface EmployeeRepository : JpaRepository<Employee, Int> {
     fun findByLogin(login: String): Employee?
     fun findByUserRole(role: UserRole): List<Employee>
     fun findByUserRoleAndDeactivated(role: UserRole, deactivated: Boolean): List<Employee>

@@ -13,7 +13,7 @@ internal class UserRoleServiceTest : IntegrationTest() {
 
 
     @Test
-    fun testsets() {
+    fun `should find every defined role in database`() {
         //given, when
         val result = service.getAll()
 

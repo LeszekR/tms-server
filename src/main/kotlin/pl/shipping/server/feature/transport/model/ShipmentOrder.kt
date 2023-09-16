@@ -1,8 +1,7 @@
 package pl.shipping.server.feature.transport.model
 
 import jakarta.persistence.*
-import pl.shipping.server.feature.user.contractor.Contractor
-import pl.shipping.server.feature.user.driver.Driver
+import pl.shipping.server.feature.user.contractor.model.Contractor
 import java.time.LocalDateTime
 
 @Entity
@@ -92,15 +91,8 @@ data class ShipmentOrder (
 
     @Column(name = "marza")
     val fee: Float? = null,
+
     val minus: Boolean = false,
-
-
-    @OneToOne(mappedBy = "shipmentOrder")
-    val driver: Driver,
-
-    @OneToOne(mappedBy = "shipmentOrder")
-    val shipmentTrp: ShipmentTrp,
-
     )
 
 // SELECT zlecenie_trp.id_zlec,
