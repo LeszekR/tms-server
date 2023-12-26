@@ -1,4 +1,4 @@
-package pl.shipping.server.feature.user.driver.controller
+package pl.shipping.server.feature.user.external.driver.controller
 
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.assertThatThrownBy

@@ -8,3 +8,7 @@ data class LoginDto(
 data class LoginResponseDto(
     val token: String,
 )
+
+data class ResetPasswordDto(
+    val name: String,
+)

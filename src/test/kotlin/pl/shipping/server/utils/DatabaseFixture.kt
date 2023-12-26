@@ -5,19 +5,28 @@ import net.datafaker.Faker
 import org.springframework.stereotype.Component
 import pl.shipping.server.config.security.model.RolesDefinition
 import pl.shipping.server.config.security.service.TokenService
-import pl.shipping.server.feature.city.model.City
-import pl.shipping.server.feature.city.repository.CityRepository
+import pl.shipping.server.feature.location.model.City
+import pl.shipping.server.feature.location.model.CityToZipCode
+import pl.shipping.server.feature.location.model.Country
+import pl.shipping.server.feature.location.model.ZipCode
+import pl.shipping.server.feature.location.repository.CityRepository
+import pl.shipping.server.feature.location.repository.CityToZipCodeRepository
+import pl.shipping.server.feature.location.repository.CountryRepository
+import pl.shipping.server.feature.location.repository.ZipCodeRepository
 import pl.shipping.server.feature.money.model.CompanyBank
 import pl.shipping.server.feature.money.model.Currency
 import pl.shipping.server.feature.money.model.InvoiceExchangeType
 import pl.shipping.server.feature.money.repository.CompanyBankRepository
 import pl.shipping.server.feature.money.repository.CurrencyRepository
 import pl.shipping.server.feature.money.repository.InvoiceExchangeTypeRepository
-import pl.shipping.server.feature.transport.repository.DriverToShipmentRepository
+import pl.shipping.server.feature.user.contractor.model.Contractor
 import pl.shipping.server.feature.user.driver.model.Driver
 import pl.shipping.server.feature.user.driver.repository.DriverRepository
 import pl.shipping.server.feature.user.employee.model.Employee
 import pl.shipping.server.feature.user.employee.repository.EmployeeRepository
+import pl.shipping.server.feature.user.external.contractor.model.Address
+import pl.shipping.server.feature.user.external.contractor.repository.AddressRepository
+import pl.shipping.server.feature.user.external.contractor.repository.ContractorRepository
 import pl.shipping.server.feature.user.role.model.UserRole
 import pl.shipping.server.feature.user.role.repository.UserRoleRepository
 import java.time.LocalDateTime
@@ -32,8 +41,12 @@ class DatabaseFixture(
     private val currencyRepository: CurrencyRepository,
     private val companyBankRepository: CompanyBankRepository,
     private val invoiceExchangeTypeRepository: InvoiceExchangeTypeRepository,
-    private val driverToShipmentRepository: DriverToShipmentRepository,
-    private val driverRepository: DriverRepository
+    private val driverRepository: DriverRepository,
+    private val contractorRepository: ContractorRepository,
+    private val addressRepository: AddressRepository,
+    private val zipCodeRepository: ZipCodeRepository,
+    private val cityToZipCodeRepository: CityToZipCodeRepository,
+    private val countryRepository: CountryRepository,
 ) {
 
     companion object {
@@ -47,21 +60,37 @@ class DatabaseFixture(
         insertRoles()
         insertUserForEachRole()
         insertDeletedUser()
-        insertCities()
-        insertFinancialData()
+//        insertLocationData()
+//        insertFinancialData()
         insertDrivers()
+//        insertContractors()
     }
 
-    fun prepareData() {
-    }
+   private fun insertLocationData() {
+        val countries = //countryRepository.saveAll(
+            mutableListOf(
+                Country("PL", "Polska", "PL"),
+                Country("DE", "Niemcy", "DE"),
+                Country("SE", "Szwecja", "SE"),
+            )
+      //  )
 
-    fun deleteData() {
-    }
+        val zipCodes = countries
+            .map { country -> ZipCode(id = "${country.countryCode}-1", country = country, zipCode1 = "1") }
+            .map { zipCodeRepository.save(it) }
+            .toList()
 
-    private fun insertCities() {
-        IntStream.rangeClosed(1, 3)
+        val cities: List<City> = IntStream.rangeClosed(1, 3)
             .mapToObj { City(name = faker.address().city()) }
-            .forEach { cityRepository.save(it) }
+            .map { cityRepository.save(it) }
+            .toList()
+
+
+        val cityToZip: List<CityToZipCode> = zipCodes.flatMap { zip ->
+            cities.map { city ->
+                cityToZipCodeRepository.save(CityToZipCode(city = city, zipCode = zip))
+            }
+        }.toList()
     }
 
     private fun insertRoles() {
@@ -103,10 +132,51 @@ class DatabaseFixture(
 
     private fun insertDrivers() {
         IntStream.rangeClosed(1, 2)
-            .mapToObj{
+            .mapToObj {
                 val deleted: Boolean = it % 2 > 0
-                Driver( deleted = deleted, lastUsed = LocalDateTime.now(), firstName = faker.name().firstName(), lastName = faker.name().lastName(), drivingLicence = "drivingLicense$it", document = "document$it")
+                Driver(
+                    deleted = deleted,
+                    lastUsed = LocalDateTime.now(),
+                    firstName = faker.name().firstName(),
+                    lastName = faker.name().lastName(),
+                    drivingLicence = "drivingLicense$it",
+                    document = "document$it"
+                )
             }
             .forEach { driverRepository.save(it) }
     }
+
+    fun insertContractors() {
+        val cityToZipCode = cityToZipCodeRepository.findAll()[0]
+
+        IntStream.rangeClosed(1, 2)
+            .mapToObj {
+                val deleted: Boolean = it % 2 > 0
+
+                val address = Address(
+                    name = faker.company().name(), /*city = city,*/
+                    zipCode2 = "100",
+                    building = "building $it",
+                    apartment = "aparment $it",
+                    street = "street $it",
+                    cityToZipCode = cityToZipCode
+                )
+                Contractor(
+                    deleted = deleted,
+                    lastUsed = LocalDateTime.now(),
+                    shortName = faker.company().name(),
+                    language = "PL",
+                    markets = "PL",
+                    vatId = faker.company().suffix(),
+                    contactAddress = address,
+                    office = address,
+                    symfName = "symfName $it",
+                    vatVerificationDate = LocalDateTime.now()
+                )
+            }
+            .forEach { contractorRepository.save(it) }
+
+        addressRepository.findAll();
+    }
+
 }

@@ -9,12 +9,12 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-import static pl.shipping.server.config.security.model.RolesDefinitionKt.ROLE_INVOICER;
+import pl.shipping.server.config.security.model.RolesDefinitionKt;
 
 @Target({ElementType.METHOD, ElementType.TYPE})
 @Retention(RetentionPolicy.RUNTIME)
 @Inherited
 @Documented
-@Secured(ROLE_INVOICER)
+@Secured(RolesDefinitionKt.ROLE_INVOICER)
 public @interface AuthorizeInvoicer {
 }

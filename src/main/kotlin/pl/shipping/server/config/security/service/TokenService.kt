@@ -46,8 +46,6 @@ class TokenService(
     }
 
     companion object {
-
-
         fun hashPassword(input: String): String {
             return BCrypt.hashpw(input, BCrypt.gensalt(10))
         }
