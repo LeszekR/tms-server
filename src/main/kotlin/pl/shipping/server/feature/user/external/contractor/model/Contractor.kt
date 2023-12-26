@@ -1,6 +1,7 @@
 package pl.shipping.server.feature.user.contractor.model
 
 import jakarta.persistence.*
+import pl.shipping.server.feature.user.external.contractor.model.Address
 import java.time.LocalDate
 import java.time.LocalDateTime
 
@@ -13,7 +14,7 @@ data class Contractor(
     @Column(name = "skasowany")
     val deleted: Boolean,
     @Column(name = "czas_utworz")
-    val created: LocalDate,
+    val created: LocalDate = LocalDate.now(),
     @Column(name = "czas_ost_wykorz")
     val lastUsed: LocalDateTime,
     @Column(name = "nazwa_skrocona")
@@ -45,5 +46,5 @@ data class Contractor(
     val office: Address,
     @OneToOne(cascade = [CascadeType.ALL])
     @JoinColumn(name = "id_adres_krsp")
-    val governedAddress: Address,
+    val contactAddress: Address,
 )

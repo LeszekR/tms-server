@@ -5,4 +5,11 @@ import pl.shipping.server.feature.user.driver.model.Driver
 
 interface DriverRepository: JpaRepository<Driver, Int> {
     fun findByDeleted(deleted: Boolean): List<Driver>
+
+    fun countByFirstNameAndLastNameAndDrivingLicenceAndDocument(
+        firstName: String,
+        lastName: String,
+        drivingLicence: String,
+        document: String
+    ): Int
 }

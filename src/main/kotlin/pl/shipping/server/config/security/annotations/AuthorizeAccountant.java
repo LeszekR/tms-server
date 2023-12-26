@@ -1,6 +1,7 @@
 package pl.shipping.server.config.security.annotations;
 
 import org.springframework.security.access.annotation.Secured;
+import pl.shipping.server.config.security.model.RolesDefinitionKt;
 
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
@@ -9,11 +10,9 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-import static pl.shipping.server.config.security.model.RolesDefinitionKt.ROLE_ACCOUNTANT;
-
 @Target({ElementType.METHOD, ElementType.TYPE})
 @Retention(RetentionPolicy.RUNTIME)
 @Inherited
 @Documented
-@Secured(ROLE_ACCOUNTANT)
+@Secured(RolesDefinitionKt.ROLE_ACCOUNTANT)
 public @interface AuthorizeAccountant{}

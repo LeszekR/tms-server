@@ -1,4 +1,4 @@
-package pl.shipping.server.feature.city.model
+package pl.shipping.server.feature.location.model
 
 import jakarta.persistence.*
 

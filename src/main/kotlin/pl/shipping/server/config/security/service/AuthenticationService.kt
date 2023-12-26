@@ -17,10 +17,10 @@ class AuthenticationService(
 ): AuthenticationManager {
 
     fun loginUser(name: String, password: String): String {
-        val user = employeeRepository.findByLogin(name) ?: throw AuthenticationException("Login failed")
+        val user = employeeRepository.findByLogin(name) ?: throw AuthenticationException("Nieprawidłowe dane logowania")
 
         if (user.deactivated || !tokenService.confirmPasswordWithHash(password, user.password)) {
-            throw AuthenticationException("Login failed")
+            throw AuthenticationException("Nieprawidłowe dane logowania")
         }
 
         return tokenService.createToken(user)
@@ -33,5 +33,9 @@ class AuthenticationService(
         SecurityContextHolder.getContext().authentication = token
 
         return token
+    }
+
+    fun resetPassword(userName: String) {
+        //todo not implemented
     }
 }

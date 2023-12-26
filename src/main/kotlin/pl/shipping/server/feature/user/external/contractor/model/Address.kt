@@ -1,7 +1,7 @@
-package pl.shipping.server.feature.user.contractor.model
+package pl.shipping.server.feature.user.external.contractor.model
 
 import jakarta.persistence.*
-import pl.shipping.server.feature.city.model.City
+import pl.shipping.server.feature.location.model.CityToZipCode
 import java.math.BigDecimal
 
 @Entity
@@ -13,8 +13,8 @@ data class Address(
     @Column(name = "nazwa_firmy_pelna")
     val name: String,
     @ManyToOne
-    @JoinColumn(name = "id_miasto_kod1")
-    val city: City,
+    @JoinColumn(name= "id_miasto_kod1")
+    val cityToZipCode: CityToZipCode,
     @Column(name = "kod_2")
     val zipCode2: String,
     @Column(name = "ulica")

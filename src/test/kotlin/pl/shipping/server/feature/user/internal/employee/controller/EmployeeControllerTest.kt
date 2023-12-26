@@ -1,4 +1,4 @@
-package pl.shipping.server.feature.user.employee.controller
+package pl.shipping.server.feature.user.internal.employee.controller
 
 import org.junit.jupiter.api.Test
 import pl.shipping.server.IntegrationTest
