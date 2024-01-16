@@ -11,8 +11,8 @@ import org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPat
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.status
 import pl.shipping.server.IntegrationTest
 import pl.shipping.server.config.security.model.RolesDefinition
-import pl.shipping.server.feature.user.driver.model.Driver
-import pl.shipping.server.feature.user.driver.repository.DriverRepository
+import pl.shipping.server.feature.user.external.driver.model.Driver
+import pl.shipping.server.feature.user.external.driver.repository.DriverRepository
 
 internal class DriverControllerTest : IntegrationTest() {
 
@@ -106,9 +106,7 @@ internal class DriverControllerTest : IntegrationTest() {
         val numberOfActiveDrivers = driverRepository.findByDeleted(false).size
 
         //when
-        assertThatThrownBy { apiHelper.deleteRequest("/drivers/${Int.MAX_VALUE}", RolesDefinition.Employee) }
-            .hasMessage("Request processing failed: pl.shipping.server.feature.user.driver.exception.DriverException: Kierowca o id 2147483647 nie istnieje")
-
+        apiHelper.deleteRequest("/drivers/${Int.MAX_VALUE}", RolesDefinition.Employee).andExpect(status().isBadRequest)
 
         //then
         assertThat(driverRepository.findByDeleted(false).size).isEqualTo(numberOfActiveDrivers)

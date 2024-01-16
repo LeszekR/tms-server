@@ -1,6 +1,6 @@
-package pl.shipping.server.feature.user.carrier.repository
+package pl.shipping.server.feature.user.external.carrier.repository
 
 import org.springframework.data.jpa.repository.JpaRepository
-import pl.shipping.server.feature.user.carrier.model.Carrier
+import pl.shipping.server.feature.user.external.carrier.model.Carrier
 
 interface CarrierRepository : JpaRepository<Carrier, Int>

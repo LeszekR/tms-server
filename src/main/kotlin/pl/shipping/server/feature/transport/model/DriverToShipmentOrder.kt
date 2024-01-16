@@ -24,6 +24,5 @@ data class DriverToShipmentOrder(
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_zlec")
-    @MapsId
     val shipmentOrder: ShipmentOrder,
 )

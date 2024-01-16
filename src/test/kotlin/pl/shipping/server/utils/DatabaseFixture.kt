@@ -20,8 +20,8 @@ import pl.shipping.server.feature.money.repository.CompanyBankRepository
 import pl.shipping.server.feature.money.repository.CurrencyRepository
 import pl.shipping.server.feature.money.repository.InvoiceExchangeTypeRepository
 import pl.shipping.server.feature.user.contractor.model.Contractor
-import pl.shipping.server.feature.user.driver.model.Driver
-import pl.shipping.server.feature.user.driver.repository.DriverRepository
+import pl.shipping.server.feature.user.external.driver.model.Driver
+import pl.shipping.server.feature.user.external.driver.repository.DriverRepository
 import pl.shipping.server.feature.user.employee.model.Employee
 import pl.shipping.server.feature.user.employee.repository.EmployeeRepository
 import pl.shipping.server.feature.user.external.contractor.model.Address

@@ -1,4 +1,4 @@
-package pl.shipping.server.feature.user.driver.model
+package pl.shipping.server.feature.user.external.driver.model
 
 import jakarta.persistence.*
 import pl.shipping.server.feature.messaging.model.MailingHistory
