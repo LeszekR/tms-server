@@ -1,4 +1,4 @@
-package pl.shipping.server.feature.user.carrier.model
+package pl.shipping.server.feature.user.external.carrier.model
 
 import jakarta.persistence.*
 import pl.shipping.server.feature.user.contractor.model.Contractor

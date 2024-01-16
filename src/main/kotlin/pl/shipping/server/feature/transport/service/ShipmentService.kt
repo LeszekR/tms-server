@@ -19,7 +19,7 @@ class ShipmentService(
 ) {
 
     fun getAll(page: Int, size: Int): List<ShipmentTransportDto> {
-        val pageable: Pageable = PageRequest.of(page, size, Sort.Direction.DESC, "created")
+        val pageable: Pageable = PageRequest.of(page, size)
         return shipmentTransportRepository.findAll(pageable).content.map { ShipmentTransportDto.of(it) }
     }
 

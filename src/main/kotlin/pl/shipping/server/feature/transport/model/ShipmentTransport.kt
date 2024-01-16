@@ -15,7 +15,6 @@ data class ShipmentTransport(
     val id: Int? = null,
 
     @OneToOne(fetch = FetchType.LAZY)
-    @MapsId
     @JoinColumn(name = "id_zlec")
     @JsonIgnore
     val shipmentOrder: ShipmentOrder,

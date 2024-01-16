@@ -9,6 +9,12 @@ data class LoginResponseDto(
     val token: String,
 )
 
-data class ResetPasswordDto(
+data class ResetPasswordRequestDto(
     val name: String,
+)
+
+data class NewPasswordDto(
+    val name: String,
+    val oldPassword: String,
+    val newPassword: String,
 )

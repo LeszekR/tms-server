@@ -1,9 +1,9 @@
-package pl.shipping.server.feature.user.driver.service
+package pl.shipping.server.feature.user.external.driver.service
 
 import org.springframework.stereotype.Service
-import pl.shipping.server.feature.user.driver.exception.DriverException
-import pl.shipping.server.feature.user.driver.model.Driver
-import pl.shipping.server.feature.user.driver.repository.DriverRepository
+import pl.shipping.server.feature.user.external.driver.exception.DriverException
+import pl.shipping.server.feature.user.external.driver.model.Driver
+import pl.shipping.server.feature.user.external.driver.repository.DriverRepository
 
 @Service
 class DriverService(private val driverRepository: DriverRepository) {
@@ -29,15 +29,11 @@ class DriverService(private val driverRepository: DriverRepository) {
      *  Właśnie mi to uświadomiło, że może być trochę mechanizmów zrealizowanych w VBA, które przeoczyłem tworząc specyfikację)
      * */
     private fun checkIfDataIsUnique(driver: Driver) {
-        val count = driverRepository.countByFirstNameAndLastNameAndDrivingLicenceAndDocument(
-            driver.firstName,
-            driver.lastName,
-            driver.drivingLicence,
-            driver.document
-        )
-        if (count > 0) throw DriverException("Kierowca o takim zestawie danych już istnieje w bazie")
+        val count = driver.id
+            ?.let { driverRepository.countByDrivingLicenceAndDocumentAndIdNot(driver.drivingLicence, driver.document, it) }
+            ?: driverRepository.countByDrivingLicenceAndDocument(driver.drivingLicence, driver.document)
+        if (count > 0) throw DriverException("Kierowca z takim zestawem dokumentów już istnieje w bazie")
     }
-
 
     fun deactivate(id: Int) {
         driverRepository.findById(id)

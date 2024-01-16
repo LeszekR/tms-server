@@ -15,3 +15,4 @@ spring:
 security:
   origin: http://localhost:4200,http://localhost:4200
   secret: dummySecretForTestingPurposesThatNeedsToBeLongEnough
+server.servlet.encoding.charset: UTF-8

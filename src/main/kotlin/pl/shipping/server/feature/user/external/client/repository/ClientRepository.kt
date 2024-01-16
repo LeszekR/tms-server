@@ -1,4 +1,4 @@
-package pl.shipping.server.feature.user.client.repository
+package pl.shipping.server.feature.user.external.client.repository
 
 //package com.leszek.shipping.feature.user.client.repository;
 //

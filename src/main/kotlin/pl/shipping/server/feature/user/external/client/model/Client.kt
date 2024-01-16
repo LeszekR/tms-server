@@ -1,4 +1,4 @@
-package pl.shipping.server.feature.user.client.model
+package pl.shipping.server.feature.user.external.client.model
 
 import jakarta.persistence.*
 import pl.shipping.server.feature.money.model.CompanyBank

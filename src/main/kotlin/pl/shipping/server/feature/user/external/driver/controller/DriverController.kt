@@ -1,8 +1,8 @@
-package pl.shipping.server.feature.user.driver.controller
+package pl.shipping.server.feature.user.external.driver.controller
 
 import org.springframework.web.bind.annotation.*
-import pl.shipping.server.feature.user.driver.model.Driver
-import pl.shipping.server.feature.user.driver.service.DriverService
+import pl.shipping.server.feature.user.external.driver.model.Driver
+import pl.shipping.server.feature.user.external.driver.service.DriverService
 
 @RestController
 @RequestMapping("drivers")
