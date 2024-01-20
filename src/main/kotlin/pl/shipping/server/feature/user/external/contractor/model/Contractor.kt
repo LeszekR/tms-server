@@ -13,7 +13,7 @@ data class Contractor(
     val id: Int? = null,
     @Column(name = "skasowany")
     val deleted: Boolean,
-    @Column(name = "czas_utworz")
+    @Column(name = "czas_utworz", updatable = false)
     val created: LocalDate = LocalDate.now(),
     @Column(name = "czas_ost_wykorz")
     val lastUsed: LocalDateTime,
