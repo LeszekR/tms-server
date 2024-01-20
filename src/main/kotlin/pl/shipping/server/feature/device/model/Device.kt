@@ -1,4 +1,4 @@
-package pl.shipping.server.feature.assorted
+package pl.shipping.server.feature.device.model
 
 import jakarta.persistence.*
 

@@ -60,23 +60,23 @@ class DatabaseFixture(
         insertRoles()
         insertUserForEachRole()
         insertDeletedUser()
-        insertLocationData()
-        insertFinancialData()
+//        insertLocationData()
+//        insertFinancialData()
         insertDrivers()
-        insertContractors()
+//        insertContractors()
     }
 
    private fun insertLocationData() {
-        val countries = countryRepository.saveAll(
+        val countries = //countryRepository.saveAll(
             mutableListOf(
                 Country("PL", "Polska", "PL"),
                 Country("DE", "Niemcy", "DE"),
                 Country("SE", "Szwecja", "SE"),
             )
-        )
+      //  )
 
         val zipCodes = countries
-            .map { country -> ZipCode(id = "${country.countryCode}-1", country = country, zipCode = "${country.countryCode}1") }
+            .map { country -> ZipCode(id = "${country.countryCode}-1", country = country, zipCode1 = "1") }
             .map { zipCodeRepository.save(it) }
             .toList()
 
@@ -87,7 +87,9 @@ class DatabaseFixture(
 
 
         val cityToZip: List<CityToZipCode> = zipCodes.flatMap { zip ->
-            cities.map { city -> cityToZipCodeRepository.save(CityToZipCode(city = city, zipCode = zip)) }
+            cities.map { city ->
+                cityToZipCodeRepository.save(CityToZipCode(city = city, zipCode = zip))
+            }
         }.toList()
     }
 
@@ -144,12 +146,12 @@ class DatabaseFixture(
             .forEach { driverRepository.save(it) }
     }
 
-    fun insertContractors(numberOfContractors: Int = 2, deleted: Boolean? = null): List<Contractor> {
+    fun insertContractors() {
         val cityToZipCode = cityToZipCodeRepository.findAll()[0]
 
-        return IntStream.rangeClosed(1, numberOfContractors)
+        IntStream.rangeClosed(1, 2)
             .mapToObj {
-                val deletionStatus = deleted ?: (it % 2 > 0)
+                val deleted: Boolean = it % 2 > 0
 
                 val address = Address(
                     name = faker.company().name(), /*city = city,*/
@@ -160,7 +162,7 @@ class DatabaseFixture(
                     cityToZipCode = cityToZipCode
                 )
                 Contractor(
-                    deleted = deletionStatus,
+                    deleted = deleted,
                     lastUsed = LocalDateTime.now(),
                     shortName = faker.company().name(),
                     language = "PL",
@@ -172,9 +174,9 @@ class DatabaseFixture(
                     vatVerificationDate = LocalDateTime.now()
                 )
             }
-            .map { contractorRepository.save(it) }
-            .toList()
-    }
+            .forEach { contractorRepository.save(it) }
 
+        addressRepository.findAll();
+    }
 
 }

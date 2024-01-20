@@ -3,7 +3,7 @@ package pl.shipping.server.feature.user.employee.model
 import com.fasterxml.jackson.annotation.JsonIgnore
 import jakarta.persistence.*
 import lombok.Data
-import pl.shipping.server.feature.assorted.Device
+import pl.shipping.server.feature.device.model.Device
 import pl.shipping.server.feature.user.role.model.UserRole
 import java.time.LocalDateTime
 
