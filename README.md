@@ -1,3 +1,12 @@
+## Shipping Server
+
+[![pipeline status](https://gitlab.com/spelema/shipping-server/badges/master/pipeline.svg)](https://gitlab.com/spelema/shipping-server/-/commits/master)
+
+[![coverage report](https://gitlab.com/spelema/shipping-server/badges/master/coverage.svg)](https://gitlab.com/spelema/shipping-server/-/commits/master)
+
+[![Latest Release](https://gitlab.com/spelema/shipping-server/-/badges/release.svg)](https://gitlab.com/spelema/shipping-server/-/releases)
+
+
 ## Table of contents
 - [Intro](#intro)
 - [Requirements](#requirements)

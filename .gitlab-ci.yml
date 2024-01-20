@@ -1,9 +1,13 @@
+image: maven:3.8.5-openjdk-17
+
 stages:
   - build
 
-build:
+maven_build_and_test:
   stage: build
-  image: maven:3.6.3-jdk-11-slim
   script:
-    - adduser --disabled-password --gecos "" nonroot
-    - su nonroot -c "mvn clean install"
+    - mvn clean install
+  artifacts:
+    paths:
+      - target/site/jacoco/
+  coverage: '/Total.*?([0-9]{1,3})%/'
