@@ -1,0 +1,9 @@
+stages:
+  - build
+
+build:
+  stage: build
+  image: maven:3.6.3-jdk-11-slim
+  script:
+    - adduser --disabled-password --gecos "" nonroot
+    - su nonroot -c "mvn clean install"
