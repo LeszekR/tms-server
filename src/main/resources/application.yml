@@ -1,9 +1,13 @@
 springdoc.swagger-ui.path: swagger-ui.html
 spring:
+  http:
+    encoding:
+      enabled: true
+      force: true
   jackson.serialization:
     write-dates-as-timestamps: false
   datasource:
-    url: jdbc:postgresql://localhost:5432/postgres
+    url: SETME
     username: SETME
     password: SETME
   jpa:
@@ -12,7 +16,14 @@ spring:
     hibernate:
       ddl-auto: validate
       naming-strategy: spring.jpa.hibernate.naming.physical-strategy
+  liquibase:
+    change-log: TODO
 security:
   origin: SETME
   secret: SETME
-
+server.servlet.encoding.charset: UTF-8
+api:
+  whitelist:
+    url: https://wl-api.mf.gov.pl/api/search/nips/
+    queryMaxSize: 5
+  vies: TODO
