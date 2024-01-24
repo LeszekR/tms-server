@@ -16,3 +16,8 @@ springdoc.swagger-ui.path: swagger-ui.html
 security:
   origin: http://localhost:4200
   secret: dummySecretForTestingPurposesThatNeedsToBeLongEnough
+api:
+  whitelist:
+    url:  http://localhost:8081/nips/
+    queryMaxSize: 5
+  vies: TODO
