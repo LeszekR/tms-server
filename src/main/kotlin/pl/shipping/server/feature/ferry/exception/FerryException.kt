@@ -1,5 +1,5 @@
 package pl.shipping.server.feature.ferry.exception
 
-import pl.shipping.server.config.exception.ServerException
+import pl.shipping.server.config.exception.ClientException
 
-class FerryException(message: String): ServerException(message)
+class FerryException(message: String): ClientException(message)

@@ -3,8 +3,8 @@ package pl.shipping.server.feature.vat.service
 import org.springframework.stereotype.Service
 import pl.shipping.server.feature.user.contractor.model.Contractor
 import pl.shipping.server.feature.vat.api.VatApi
-import pl.shipping.server.feature.vat.dto.whitelist.UserSearchResult
 import pl.shipping.server.feature.vat.dto.whitelist.Subject
+import pl.shipping.server.feature.vat.dto.whitelist.UserSearchResult
 import pl.shipping.server.feature.vat.model.BusinessEntity
 
 @Service

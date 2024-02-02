@@ -1,6 +1,7 @@
 package pl.shipping.server.config.exception
 
 import jakarta.annotation.Priority
+import org.slf4j.LoggerFactory
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.ExceptionHandler
@@ -10,9 +11,19 @@ import pl.shipping.server.config.security.exception.AuthenticationException
 @RestControllerAdvice
 class ControllerAdvisor {
 
+    companion object {
+        val logger = LoggerFactory.getLogger(ControllerAdvisor::class.java)
+    }
     @ExceptionHandler(AuthenticationException::class)
     fun handleAuthException(exception: AuthenticationException): ResponseEntity<String> {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(exception.message)
+    }
+
+    @ExceptionHandler(ClientException::class)
+    fun handleException(exception: ClientException): ResponseEntity<String> {
+        return ResponseEntity
+            .status(HttpStatus.BAD_REQUEST)
+            .body(exception.message)
     }
 
     @ExceptionHandler(ServerException::class)
@@ -23,6 +34,9 @@ class ControllerAdvisor {
     @Priority(2)
     @ExceptionHandler(Exception::class)
     fun handleException(exception: Exception): ResponseEntity<String> {
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(exception.message)
+        logger.error("Uncaught Exception", exception)
+        return ResponseEntity
+            .status(HttpStatus.INTERNAL_SERVER_ERROR)
+            .body("Nieznany bład serwera. Skontaktuj się z administratorem")
     }
 }

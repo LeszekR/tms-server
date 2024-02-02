@@ -1,5 +1,7 @@
 package pl.shipping.server.config.security.service
 
+import org.springframework.data.repository.findByIdOrNull
+import org.springframework.security.authentication.AnonymousAuthenticationToken
 import org.springframework.security.authentication.AuthenticationManager
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken
 import org.springframework.security.core.Authentication
@@ -9,13 +11,27 @@ import org.springframework.security.oauth2.server.resource.authentication.Bearer
 import org.springframework.stereotype.Service
 import pl.shipping.server.config.security.dto.NewPasswordDto
 import pl.shipping.server.config.security.exception.AuthenticationException
+import pl.shipping.server.feature.messaging.service.MailService
 import pl.shipping.server.feature.user.employee.repository.EmployeeRepository
+import java.util.*
 
 @Service
 class AuthenticationService(
     private val tokenService: TokenService,
-    private val employeeRepository: EmployeeRepository
+    private val employeeRepository: EmployeeRepository,
+    private val mailService: MailService,
 ) : AuthenticationManager {
+
+    companion object {
+
+        fun isAuthenticated(): Boolean {
+           return SecurityContextHolder.getContext().authentication !is AnonymousAuthenticationToken
+        }
+
+        fun getAuthDetails(): UsernamePasswordAuthenticationToken {
+            return SecurityContextHolder.getContext().authentication as UsernamePasswordAuthenticationToken
+        }
+    }
 
     fun loginUser(name: String, password: String): String {
         val user = employeeRepository.findByLogin(name) ?: throw AuthenticationException("Nieprawidłowe dane logowania")
@@ -37,14 +53,19 @@ class AuthenticationService(
     }
 
     fun resetPassword(userName: String) {
-        //todo not implemented
+        val user = employeeRepository.findByLogin(userName) ?: return
+
+        val temporaryPassword = UUID.randomUUID()
+        employeeRepository.save(user.copy(password = TokenService.hashPassword(temporaryPassword.toString())))
+
+        mailService.sendMail(user.email, "Reset hasła", "Twoje hasło tymczasowe to: $temporaryPassword")
     }
 
     fun setNewPassword(payload: NewPasswordDto) {
-        val user = employeeRepository.findByLogin(payload.name)
-            ?: throw AuthenticationException("Nieprawidłowe dane użytkownika")
+        val user = if (isAuthenticated()) employeeRepository.findByIdOrNull(getAuthDetails().principal as Int)
+        else payload.name?.let { employeeRepository.findByLogin(it) }
 
-        if (user.deactivated || !tokenService.confirmPasswordWithHash(payload.oldPassword, user.password)) {
+        if (user == null || user.deactivated || !tokenService.confirmPasswordWithHash(payload.oldPassword, user.password)) {
             throw AuthenticationException("Nieprawidłowe dane użytkownika")
         }
 

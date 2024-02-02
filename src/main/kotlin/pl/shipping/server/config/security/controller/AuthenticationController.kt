@@ -1,12 +1,11 @@
 package pl.shipping.server.config.security.controller
 
 
-import org.springframework.web.bind.annotation.PostMapping
-import org.springframework.web.bind.annotation.PutMapping
-import org.springframework.web.bind.annotation.RequestBody
-import org.springframework.web.bind.annotation.RequestMapping
-import org.springframework.web.bind.annotation.RestController
-import pl.shipping.server.config.security.dto.*
+import org.springframework.web.bind.annotation.*
+import pl.shipping.server.config.security.dto.LoginDto
+import pl.shipping.server.config.security.dto.LoginResponseDto
+import pl.shipping.server.config.security.dto.NewPasswordDto
+import pl.shipping.server.config.security.dto.ResetPasswordRequestDto
 import pl.shipping.server.config.security.service.AuthenticationService
 
 @RestController
@@ -19,12 +18,12 @@ class AuthenticationController(private val authenticationService: Authentication
         return LoginResponseDto(token)
     }
 
-    @PostMapping("reset")
+    @PostMapping("password/reset")
     fun resetPassword(@RequestBody payload: ResetPasswordRequestDto) {
         authenticationService.resetPassword(payload.name)
     }
 
-    @PutMapping("reset")
+    @PutMapping("password/change")
     fun setNewPassword(@RequestBody payload: NewPasswordDto) {
         authenticationService.setNewPassword(payload)
     }

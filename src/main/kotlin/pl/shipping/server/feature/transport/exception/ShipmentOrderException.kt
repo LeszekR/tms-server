@@ -1,5 +1,5 @@
 package pl.shipping.server.feature.transport.exception
 
-import java.rmi.ServerException
+import pl.shipping.server.config.exception.ClientException
 
-class ShipmentOrderException(message: String): ServerException(message)
+class ShipmentOrderException(message: String): ClientException(message)

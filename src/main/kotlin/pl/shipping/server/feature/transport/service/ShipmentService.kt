@@ -3,7 +3,6 @@ package pl.shipping.server.feature.transport.service
 import jakarta.transaction.Transactional
 import org.springframework.data.domain.PageRequest
 import org.springframework.data.domain.Pageable
-import org.springframework.data.domain.Sort
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
 import pl.shipping.server.feature.transport.dto.ShipmentTransportDto

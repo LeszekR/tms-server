@@ -51,7 +51,7 @@ class DatabaseFixture(
 
     companion object {
         const val password = "witaj"
-        private val passwordHashed = TokenService.hashPassword(password)
+        val passwordHashed = TokenService.hashPassword(password)
         private val faker = Faker()
     }
 

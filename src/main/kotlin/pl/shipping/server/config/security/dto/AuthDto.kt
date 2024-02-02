@@ -14,7 +14,7 @@ data class ResetPasswordRequestDto(
 )
 
 data class NewPasswordDto(
-    val name: String,
+    val name: String? = null,
     val oldPassword: String,
     val newPassword: String,
 )
