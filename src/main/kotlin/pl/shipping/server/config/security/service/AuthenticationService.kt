@@ -46,7 +46,7 @@ class AuthenticationService(
     override fun authenticate(authentication: Authentication): Authentication {
         val jwt = authentication as BearerTokenAuthenticationToken
         val user = tokenService.parseToken(jwt.token)
-        val token = UsernamePasswordAuthenticationToken(user.id, "", listOf(SimpleGrantedAuthority(user.role)))
+        val token = UsernamePasswordAuthenticationToken(user.id, user.login, listOf(SimpleGrantedAuthority(user.role)))
         SecurityContextHolder.getContext().authentication = token
 
         return token

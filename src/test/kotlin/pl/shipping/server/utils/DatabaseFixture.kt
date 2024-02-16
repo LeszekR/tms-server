@@ -115,6 +115,10 @@ class DatabaseFixture(
         return employeeRepository.save(emp)
     }
 
+    fun getEmployees(): List<Employee> {
+        return employeeRepository.findAll()
+    }
+
     private fun insertDeletedUser(): Employee {
         val userRole = rolesRepository.findByName(RolesDefinition.Employee.value)!!
         return employeeRepository.save(prepareEmployee(userRole.name).copy(deactivated = true))

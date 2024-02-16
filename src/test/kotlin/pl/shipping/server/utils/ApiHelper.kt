@@ -37,6 +37,10 @@ class ApiHelper {
         return makeCall(MockMvcRequestBuilders.get(path), requestorRole)
     }
 
+    fun getRequest(path: String, employee: Employee): ResultActions {
+        return makeCall(MockMvcRequestBuilders.get(path), caller = employee)
+    }
+
     @Deprecated(message = "pass user, not role!")
     fun postRequest(path: String, content: Any? = null, requestorRole: RolesDefinition? = RolesDefinition.Employee): ResultActions {
         val call = MockMvcRequestBuilders.post(path)
@@ -66,11 +70,15 @@ class ApiHelper {
         return makeCall(MockMvcRequestBuilders.delete(path), requestorRole)
     }
 
+    fun deleteRequest(path: String, employee: Employee): ResultActions {
+        return makeCall(MockMvcRequestBuilders.delete(path), caller = employee)
+    }
+
     private fun makeCall(request: MockHttpServletRequestBuilder, requestorRole: RolesDefinition? = null, caller: Employee? = null): ResultActions {
         request.contentType(MediaType.APPLICATION_JSON)
 
         caller?.let { request.header(HttpHeaders.AUTHORIZATION, "Bearer ${tokenService.createToken(it)}") }
-        //TODO remove that part
+        //TODO remove that part once all deprecated methods are removed
         requestorRole?.let { roleDefinition ->
             val role = userRoleRepository.findByName(roleDefinition.value)!!
             val emp = employeeRepository.findFirstByUserRoleAndDeactivated(role, false)!!
