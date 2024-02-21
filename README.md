@@ -52,4 +52,5 @@ Changelog dev ma zastosowanie jedynie pod testy integracyjne oraz przygotowanie 
 ```
 XX - numer zadania z gitlaba
 YYY - nick autora
+
 3. Do pliku `db.changelog-master.xml` dodaj następującą linijkę:  `<include file="db.changelog-XX.xml" relativeToChangelogFile="true"/>`
