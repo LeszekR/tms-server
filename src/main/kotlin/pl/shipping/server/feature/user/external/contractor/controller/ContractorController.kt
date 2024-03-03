@@ -1,7 +1,7 @@
 package pl.shipping.server.feature.user.external.contractor.controller
 
 import org.springframework.web.bind.annotation.*
-import pl.shipping.server.feature.user.contractor.model.Contractor
+import pl.shipping.server.feature.user.external.contractor.model.Contractor
 import pl.shipping.server.feature.user.external.contractor.service.ContractorService
 
 @RestController

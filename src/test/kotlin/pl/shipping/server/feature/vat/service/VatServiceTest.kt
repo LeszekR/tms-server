@@ -6,8 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired
 import pl.shipping.server.IntegrationTest
 import pl.shipping.server.feature.vat.dto.whitelist.SearchApiResponse
 import pl.shipping.server.feature.vat.dto.whitelist.SearchResult
-import pl.shipping.server.feature.vat.dto.whitelist.UserSearchResult
 import pl.shipping.server.feature.vat.dto.whitelist.Subject
+import pl.shipping.server.feature.vat.dto.whitelist.UserSearchResult
 import pl.shipping.server.feature.vat.model.BusinessEntity
 import java.time.LocalDate
 import java.util.stream.IntStream

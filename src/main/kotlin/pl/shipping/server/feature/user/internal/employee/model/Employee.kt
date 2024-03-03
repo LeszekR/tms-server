@@ -1,14 +1,10 @@
-package pl.shipping.server.feature.user.employee.model
+package pl.shipping.server.feature.user.internal.employee.model
 
 import com.fasterxml.jackson.annotation.JsonIgnore
 import jakarta.persistence.*
-import lombok.Data
-import pl.shipping.server.feature.assorted.Device
-import pl.shipping.server.feature.user.role.model.UserRole
-import java.time.LocalDateTime
+import java.util.*
 
 @Entity
-@Data
 @Table(name = "uzytkownik")
 data class Employee(
     @Id
@@ -26,48 +22,17 @@ data class Employee(
 
     @Column(name = "haslo")
     @JsonIgnore
-    val password: String,
+    val password: String = UUID.randomUUID().toString(), //generate random password
 
-    @Column(name = "spedytor")
-    val isShipper: Boolean = true,
+    @ManyToOne
+    @JoinColumn(name = "grupa_id")
+    val userPermission: UserPermission,
 
     @Column(name = "skasowany")
     val deactivated: Boolean = false,
 
-    @ManyToOne
-    @JoinColumn(name = "grupa_id")
-    val userRole: UserRole,
-
-    @Column(name = "gsm_sluzbowy")
-    val officeCellPhone: String? = null,
-
-    @Column(name = "gsm_prywatny")
-    val privateCellPhone: String? = null,
-
-    @Column(name = "tel_domowy")
-    val privatePhone: String? = null,
-
     @Column(name = "email")
     val email: String,
-
-    @Column(name = "nied_gsm_od")
-    val noGsmFrom: LocalDateTime? = null,
-
-    @Column(name = "nied_gsm_do")
-    val noGsmTo: LocalDateTime? = null,
-
-    @ManyToOne
-    @JoinColumn(name = "urzadzenie_id")
-    val device: Device? = null,
-
-    //todo field not used...
-    // grupauzytkownikow_id,
-
-    @Column(name = "filtry")
-    val filters: String? = null,
-
-    @Column(name = "konfiguracja")
-    val config: String? = null,
 )
 
 

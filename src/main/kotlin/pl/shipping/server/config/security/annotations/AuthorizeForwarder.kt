@@ -1,7 +1,7 @@
 package pl.shipping.server.config.security.annotations
 
 import org.springframework.security.access.annotation.Secured
-import pl.shipping.server.config.security.model.ROLE_EMPLOYEE
+import pl.shipping.server.config.security.model.ROLE_FORWARDER
 import java.lang.annotation.Inherited
 
 @Target(
@@ -15,5 +15,5 @@ import java.lang.annotation.Inherited
 )
 @Inherited
 @MustBeDocumented
-@Secured(ROLE_EMPLOYEE)
-annotation class AuthorizeEmployee
+@Secured(ROLE_FORWARDER)
+annotation class AuthorizeForwarder

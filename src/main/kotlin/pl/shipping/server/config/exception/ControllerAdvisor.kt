@@ -4,6 +4,7 @@ import jakarta.annotation.Priority
 import org.slf4j.LoggerFactory
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
+import org.springframework.security.access.AccessDeniedException
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.RestControllerAdvice
 import pl.shipping.server.config.security.exception.AuthenticationException
@@ -16,6 +17,10 @@ class ControllerAdvisor {
     }
     @ExceptionHandler(AuthenticationException::class)
     fun handleAuthException(exception: AuthenticationException): ResponseEntity<String> {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(exception.message)
+    }
+    @ExceptionHandler(AccessDeniedException::class)
+    fun handleAuthorisationException(exception: AccessDeniedException): ResponseEntity<String> {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(exception.message)
     }
 
@@ -34,7 +39,7 @@ class ControllerAdvisor {
     @Priority(2)
     @ExceptionHandler(Exception::class)
     fun handleException(exception: Exception): ResponseEntity<String> {
-        logger.error("Uncaught Exception", exception)
+        logger.error("Unknown Exception", exception)
         return ResponseEntity
             .status(HttpStatus.INTERNAL_SERVER_ERROR)
             .body("Nieznany bład serwera. Skontaktuj się z administratorem")

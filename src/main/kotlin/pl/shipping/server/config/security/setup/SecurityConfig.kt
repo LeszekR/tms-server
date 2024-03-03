@@ -17,9 +17,8 @@ import pl.shipping.server.config.security.service.AuthenticationService
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity(prePostEnabled = true, securedEnabled = true, jsr250Enabled = true)
-class SecurityConfig() {
+class SecurityConfig {
 
-    // todo https://medium.com/spring-boot/spring-boot-3-spring-security-6-jwt-authentication-authorization-98702d6313a5
     @Bean
     fun securityFilterChain(
         http: HttpSecurity,
@@ -36,7 +35,7 @@ class SecurityConfig() {
         http.sessionManagement { it.sessionCreationPolicy(SessionCreationPolicy.STATELESS) }
 
         http.cors { it.configurationSource(corsConfigurationSource) }
-        //todo turned off for poc development consider updating before going live
+        //todo #30 turned off for poc development consider updating before going live
         http.headers { it.disable() }
         http.csrf { it.disable() }
         return http.build()

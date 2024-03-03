@@ -1,6 +1,5 @@
 package pl.shipping.server.feature.transport.controller
 
-import lombok.RequiredArgsConstructor
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
@@ -9,7 +8,6 @@ import pl.shipping.server.feature.transport.service.ShipmentService
 
 @RestController
 @RequestMapping("shipment")
-@RequiredArgsConstructor
 class ShipmentController(private val shipmentService: ShipmentService) {
 
     @GetMapping

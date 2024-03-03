@@ -3,11 +3,8 @@ package pl.shipping.server.feature.procedures.lock.service
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Test
-import pl.shipping.server.IntegrationTest
-
-import org.junit.jupiter.api.Assertions.*
 import org.springframework.beans.factory.annotation.Autowired
-import pl.shipping.server.feature.procedures.lock.dto.EditingLockRequestDto
+import pl.shipping.server.IntegrationTest
 import pl.shipping.server.feature.procedures.lock.model.EditingLock
 import pl.shipping.server.feature.procedures.lock.repository.EditingLockRepository
 import pl.shipping.server.feature.user.external.driver.model.Driver

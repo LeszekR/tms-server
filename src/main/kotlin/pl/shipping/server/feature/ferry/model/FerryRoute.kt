@@ -2,7 +2,7 @@ package pl.shipping.server.feature.ferry.model
 
 import jakarta.persistence.*
 import pl.shipping.server.feature.location.model.ZipCode
-import pl.shipping.server.feature.user.contractor.model.Contractor
+import pl.shipping.server.feature.user.external.contractor.model.Contractor
 
 @Entity
 @Table(name = "prom_trasa")

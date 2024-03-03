@@ -9,11 +9,11 @@ import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.ResultActions
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders
-import pl.shipping.server.config.security.model.RolesDefinition
+import pl.shipping.server.config.security.model.UserRole
 import pl.shipping.server.config.security.service.TokenService
-import pl.shipping.server.feature.user.employee.model.Employee
-import pl.shipping.server.feature.user.employee.repository.EmployeeRepository
-import pl.shipping.server.feature.user.role.repository.UserRoleRepository
+import pl.shipping.server.feature.user.internal.employee.model.Employee
+import pl.shipping.server.feature.user.internal.employee.repository.EmployeeRepository
+import pl.shipping.server.feature.user.internal.employee.repository.UserPermissionRepository
 
 @Component
 class ApiHelper {
@@ -27,34 +27,29 @@ class ApiHelper {
     @Autowired
     private lateinit var employeeRepository: EmployeeRepository
     @Autowired
-    private lateinit var userRoleRepository: UserRoleRepository
+    private lateinit var userPermissionRepository: UserPermissionRepository
 
     @Autowired
     private lateinit var tokenService: TokenService
 
-    @Deprecated(message = "pass user, not role!")
-    fun getRequest(path: String, requestorRole: RolesDefinition? = RolesDefinition.Employee): ResultActions {
-        return makeCall(MockMvcRequestBuilders.get(path), requestorRole)
-    }
-
-    fun getRequest(path: String, employee: Employee): ResultActions {
+    fun getRequest(path: String, employee: Employee?): ResultActions {
         return makeCall(MockMvcRequestBuilders.get(path), caller = employee)
     }
 
     @Deprecated(message = "pass user, not role!")
-    fun postRequest(path: String, content: Any? = null, requestorRole: RolesDefinition? = RolesDefinition.Employee): ResultActions {
+    fun postRequest(path: String, content: Any? = null, requestorRole: UserRole? = UserRole.spedytor): ResultActions {
         val call = MockMvcRequestBuilders.post(path)
         content?.let {addRequestBody(it, call) }
         return makeCall(call, requestorRole = requestorRole)
     }
 
-    fun postRequest(path: String, content: Any? = null, employee: Employee): ResultActions {
+    fun postRequest(path: String, content: Any? = null, employee: Employee?): ResultActions {
         val call = MockMvcRequestBuilders.post(path)
         content?.let {addRequestBody(it, call) }
         return makeCall(call, caller = employee)
     }
 
-    fun putRequest(path: String, content: Any? = null, employee: Employee): ResultActions {
+    fun putRequest(path: String, content: Any? = null, employee: Employee?): ResultActions {
         val call = MockMvcRequestBuilders.put(path)
         content?.let {addRequestBody(it, call) }
         return makeCall(call, caller = employee)
@@ -66,7 +61,7 @@ class ApiHelper {
     }
 
     @Deprecated(message = "pass user, not role!")
-    fun deleteRequest(path: String, requestorRole: RolesDefinition?= RolesDefinition.Employee): ResultActions {
+    fun deleteRequest(path: String, requestorRole: UserRole? = UserRole.spedytor): ResultActions {
         return makeCall(MockMvcRequestBuilders.delete(path), requestorRole)
     }
 
@@ -74,14 +69,14 @@ class ApiHelper {
         return makeCall(MockMvcRequestBuilders.delete(path), caller = employee)
     }
 
-    private fun makeCall(request: MockHttpServletRequestBuilder, requestorRole: RolesDefinition? = null, caller: Employee? = null): ResultActions {
+    private fun makeCall(request: MockHttpServletRequestBuilder, requestorRole: UserRole? = null, caller: Employee? = null): ResultActions {
         request.contentType(MediaType.APPLICATION_JSON)
 
         caller?.let { request.header(HttpHeaders.AUTHORIZATION, "Bearer ${tokenService.createToken(it)}") }
         //TODO remove that part once all deprecated methods are removed
         requestorRole?.let { roleDefinition ->
-            val role = userRoleRepository.findByName(roleDefinition.value)!!
-            val emp = employeeRepository.findFirstByUserRoleAndDeactivated(role, false)!!
+            val role = userPermissionRepository.findByRole(roleDefinition)!!
+            val emp = employeeRepository.findFirstByUserPermissionAndDeactivated(role, false)!!
             request.header(HttpHeaders.AUTHORIZATION, "Bearer ${tokenService.createToken(emp)}") }
         return mockMvc.perform(request)
     }

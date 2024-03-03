@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Disabled
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.EnumSource
+import org.junit.jupiter.params.provider.ValueSource
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath
@@ -13,26 +14,23 @@ import pl.shipping.server.IntegrationTest
 import pl.shipping.server.config.security.dto.LoginDto
 import pl.shipping.server.config.security.dto.NewPasswordDto
 import pl.shipping.server.config.security.dto.ResetPasswordRequestDto
-import pl.shipping.server.config.security.model.RolesDefinition
-import pl.shipping.server.feature.user.employee.model.Employee
-import pl.shipping.server.feature.user.employee.repository.EmployeeRepository
-import pl.shipping.server.feature.user.role.repository.UserRoleRepository
+import pl.shipping.server.config.security.model.ROLE_OWNER
+import pl.shipping.server.config.security.model.UserRole
+import pl.shipping.server.feature.user.internal.employee.model.Employee
+import pl.shipping.server.feature.user.internal.employee.repository.UserPermissionRepository
 import pl.shipping.server.utils.DatabaseFixture
 
 internal class SecurityTest : IntegrationTest() {
 
     @Autowired
-    lateinit var employeeRepository: EmployeeRepository
-
-    @Autowired
-    lateinit var userRoleRepository: UserRoleRepository
+    lateinit var userPermissionRepository: UserPermissionRepository
 
     @ParameterizedTest
-    @EnumSource(RolesDefinition::class)
-    fun `should login when password is correct`(rolesDefinition: RolesDefinition) {
+    @EnumSource(UserRole::class)
+    fun `should login when password is correct`(userRole: UserRole) {
         //given
-        val role = userRoleRepository.findByName(rolesDefinition.value)!!
-        val emp = employeeRepository.findFirstByUserRoleAndDeactivated(role, false)!!
+        val role = userPermissionRepository.findByRole(userRole)!!
+        val emp = employeeRepository.findFirstByUserPermissionAndDeactivated(role, false)!!
         val payload = LoginDto(emp.login, DatabaseFixture.password)
 
         //when, then
@@ -49,51 +47,62 @@ internal class SecurityTest : IntegrationTest() {
 
         //when, then
         apiHelper.postRequest("/auth/login", payload)
-            .andExpect(status().isForbidden)
+            .andExpect(status().isUnauthorized)
             .andExpect(jsonPath("$.token").doesNotExist())
     }
 
     @ParameterizedTest
-    @EnumSource(RolesDefinition::class)
-    fun `should fail to login if password is incorrect`(rolesDefinition: RolesDefinition) {
+    @EnumSource(UserRole::class)
+    fun `should fail to login if password is incorrect`(userRole: UserRole) {
         //given
-        val role = userRoleRepository.findByName(rolesDefinition.value)!!
-        val emp = employeeRepository.findFirstByUserRoleAndDeactivated(role, false)!!
+        val role = userPermissionRepository.findByRole(userRole)!!
+        val emp = employeeRepository.findFirstByUserPermissionAndDeactivated(role, false)!!
         val payload = LoginDto(emp.login, "wrong password!!!")
 
         //when, then
         apiHelper.postRequest("/auth/login", payload)
-            .andExpect(status().isForbidden)
+            .andExpect(status().isUnauthorized)
             .andExpect(jsonPath("$.token").doesNotExist())
     }
 
     @Test
     fun `should forbid unauthenticated user to get data`() {
         //given, when, then
-        apiHelper.getRequest("/shipment/order", requestorRole = null)
+        apiHelper.getRequest("/shipment/order", employee = null)
             .andExpect(status().isUnauthorized)
     }
 
     @Disabled("Need to introduce dto for registration and dto for read")
     @ParameterizedTest
-    @EnumSource(RolesDefinition::class)
-    fun `only company owner is able to add new employee`(rolesDefinition: RolesDefinition) {
+    @EnumSource(UserRole::class)
+    fun `only company owner is able to add new employee`(userRole: UserRole) {
         //given
-        val expectedHttpStatus = if (rolesDefinition == RolesDefinition.Owner) 200 else 403
-        val role = userRoleRepository.findAll().get(0)
+        val expectedHttpStatus = if (userRole == UserRole.szef) 200 else 403
+        val role = userPermissionRepository.findAll().get(0)
 
-        val employeeToSave = Employee(firstName = "imie", lastName = "nazwisko", login = "login", password = DatabaseFixture.password, email = "email", userRole = role)
+        val employeeToSave = Employee(firstName = "imie", lastName = "nazwisko", login = "login", password = DatabaseFixture.password, email = "email", userPermission = role)
 
         //when, then
-        apiHelper.postRequest(path = "/employee", content = employeeToSave, requestorRole = rolesDefinition)
+        apiHelper.postRequest(path = "/employee", content = employeeToSave, requestorRole = userRole)
             .andExpect(status().`is`(expectedHttpStatus))
     }
 
     @ParameterizedTest
-    @EnumSource(RolesDefinition::class)
-    fun `every logged user is able to view employees`(rolesDefinition: RolesDefinition) {
-        //given, when, then
-        apiHelper.getRequest(path = "/employee", requestorRole = rolesDefinition)
+    @EnumSource(value = UserRole::class, mode = EnumSource.Mode.EXCLUDE, names = [ROLE_OWNER])
+    fun `non-owner role is forbidden to view employees`(userRole: UserRole) {
+        //given
+        val employee = employeeRepository.findByUserPermission_Role(userRole).first()
+        // when, then
+        apiHelper.getRequest("/employees", employee)
+            .andExpect(status().isForbidden)
+    }
+
+    @Test
+    fun `owner is able to view employees`() {
+        //given
+        val employee = employeeRepository.findByUserPermission_Role(UserRole.szef).first()
+        // when, then
+        apiHelper.getRequest("/employees", employee)
             .andExpect(status().isOk)
     }
 
@@ -136,12 +145,12 @@ internal class SecurityTest : IntegrationTest() {
     }
 
     @Test
-    fun `should change password if data is correct`() {
+    fun `should change password if user data is correct`() {
         //given
         val user = employeeRepository.findAll().first { !it.deactivated }!!
         val initialPasswordHash = user.password
 
-        val requestBody = NewPasswordDto(oldPassword = "witaj", newPassword = "test")
+        val requestBody = NewPasswordDto(oldPassword = "witaj", newPassword = "witaj123")
 
         // when
         apiHelper.putRequest(path = "/auth/password/change", requestBody, user)
@@ -152,5 +161,23 @@ internal class SecurityTest : IntegrationTest() {
         Assertions.assertThat(initialPasswordHash).isNotEqualTo(afterUpdate)
 
         employeeRepository.save(afterUpdate.copy(password = DatabaseFixture.passwordHashed))
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = ["2short", "12345678", "longButNoDigits"])
+    fun `should not allow to change password if does not meet rewuirements`(badNewPassword: String) {
+        //given
+        val user = employeeRepository.findAll().first { !it.deactivated }!!
+        val initialPasswordHash = user.password
+
+        val requestBody = NewPasswordDto(oldPassword = "witaj", newPassword = badNewPassword)
+
+        // when
+        apiHelper.putRequest(path = "/auth/password/change", requestBody, user)
+            .andExpect(status().isBadRequest)
+
+        // then
+        val afterUpdate = employeeRepository.findByIdOrNull(user.id)!!.password
+        Assertions.assertThat(initialPasswordHash).isEqualTo(afterUpdate)
     }
 }
