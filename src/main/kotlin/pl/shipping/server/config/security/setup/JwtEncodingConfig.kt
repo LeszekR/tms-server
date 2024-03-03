@@ -12,7 +12,7 @@ import org.springframework.security.oauth2.jwt.NimbusJwtEncoder
 import javax.crypto.spec.SecretKeySpec
 
 @Configuration
-class JwtEncodingConfig(@Value("\${security.secret}") private val jwtKey: String) {
+class JwtEncodingConfig(@Value("\${security.token.secret}") private val jwtKey: String) {
     private val secretKey = SecretKeySpec(jwtKey.toByteArray(), "HmacSHA256")
 
     @Bean

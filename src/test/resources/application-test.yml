@@ -15,7 +15,9 @@ spring:
 springdoc.swagger-ui.path: swagger-ui.html
 security:
   origin: http://localhost:4200
-  secret: dummySecretForTestingPurposesThatNeedsToBeLongEnough
+  token:
+    secret: dummySecretForTestingPurposesThatNeedsToBeLongEnough
+    daysExpires: 1
 api:
   whitelist:
     url:  http://localhost:8081/nips/

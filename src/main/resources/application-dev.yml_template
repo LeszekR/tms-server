@@ -1,4 +1,9 @@
 springdoc.swagger-ui.path: swagger-ui.html
+logging:
+  level:
+    root: INFO
+    pl.shipping.server: DEBUG
+    org.springframework: INFO
 spring:
   http:
     encoding:
@@ -22,7 +27,9 @@ spring:
     #change-log: classpath:db/changelog/prod/db.changelog-master.xml
 security:
   origin: http://localhost:4200
-  secret: dummySecretForTestingPurposesThatNeedsToBeLongEnough
+  token:
+    secret: dummySecretForTestingPurposesThatNeedsToBeLongEnough
+    daysExpires: 100
 server.servlet.encoding.charset: UTF-8
 api:
   whitelist:

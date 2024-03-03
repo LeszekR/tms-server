@@ -1,4 +1,4 @@
-package pl.shipping.server.feature.user.contractor.model
+package pl.shipping.server.feature.user.external.contractor.model
 
 import jakarta.persistence.*
 import pl.shipping.server.feature.user.external.contractor.model.Address

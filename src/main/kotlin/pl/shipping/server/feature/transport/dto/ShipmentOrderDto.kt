@@ -1,7 +1,7 @@
 package pl.shipping.server.feature.transport.dto
 
 import pl.shipping.server.feature.transport.model.ShipmentOrder
-import pl.shipping.server.feature.user.contractor.model.Contractor
+import pl.shipping.server.feature.user.external.contractor.model.Contractor
 import java.time.LocalDateTime
 
 data class ShipmentOrderDto(

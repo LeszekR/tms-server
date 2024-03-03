@@ -7,9 +7,9 @@ import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers
 import pl.shipping.server.IntegrationTest
-import pl.shipping.server.config.security.model.RolesDefinition
+import pl.shipping.server.config.security.model.UserRole
 import pl.shipping.server.feature.location.repository.CityToZipCodeRepository
-import pl.shipping.server.feature.user.contractor.model.Contractor
+import pl.shipping.server.feature.user.external.contractor.model.Contractor
 import pl.shipping.server.feature.user.external.contractor.model.Address
 import pl.shipping.server.feature.user.external.contractor.repository.ContractorRepository
 import java.time.LocalDateTime
@@ -28,8 +28,10 @@ internal class ContractorControllerTest : IntegrationTest() {
         val expectedNumberOfDrivers = contractorRepository.findByDeleted(false).size
         Assertions.assertThat(expectedNumberOfDrivers).isGreaterThan(0)
 
+        val employee = employeeRepository.findByUserPermission_Role(UserRole.spedytor).first()
+
         //when, then
-        apiHelper.getRequest("/contractors", RolesDefinition.Employee)
+        apiHelper.getRequest("/contractors", employee)
             .andExpect(MockMvcResultMatchers.jsonPath("$", Matchers.hasSize<Int>(expectedNumberOfDrivers)))
     }
 
@@ -39,8 +41,9 @@ internal class ContractorControllerTest : IntegrationTest() {
         val expectedNumberOfDrivers = contractorRepository.findAll().size
         Assertions.assertThat(expectedNumberOfDrivers).isGreaterThan(0)
 
+        val employee = employeeRepository.findByUserPermission_Role(UserRole.spedytor).first()
         //when, then
-        apiHelper.getRequest("/contractors?activeOnly=false", RolesDefinition.Employee)
+        apiHelper.getRequest("/contractors?activeOnly=false", employee)
             .andExpect(MockMvcResultMatchers.jsonPath("$", Matchers.hasSize<Int>(expectedNumberOfDrivers)))
     }
 
@@ -72,7 +75,7 @@ internal class ContractorControllerTest : IntegrationTest() {
         )
 
         //when, then
-        apiHelper.postRequest("/contractors", toSave, RolesDefinition.Employee)
+        apiHelper.postRequest("/contractors", toSave, UserRole.spedytor)
             .andExpect(MockMvcResultMatchers.status().isOk)
             .andExpect(MockMvcResultMatchers.jsonPath("\$.id").exists())
 
@@ -88,7 +91,7 @@ internal class ContractorControllerTest : IntegrationTest() {
         val dataForUpdate = originalData.copy(shortName = "new name")
 
         //when
-        apiHelper.postRequest("/contractors", dataForUpdate, RolesDefinition.Employee)
+        apiHelper.postRequest("/contractors", dataForUpdate, UserRole.spedytor)
             .andExpect(MockMvcResultMatchers.status().isOk)
             .andExpect(
                 MockMvcResultMatchers.jsonPath(
@@ -112,7 +115,7 @@ internal class ContractorControllerTest : IntegrationTest() {
         val toDeactivate = contractorRepository.findByDeleted(false)[0]
 
         //when
-        apiHelper.deleteRequest("/contractors/${toDeactivate.id}", RolesDefinition.Employee)
+        apiHelper.deleteRequest("/contractors/${toDeactivate.id}", UserRole.spedytor)
             .andExpect(MockMvcResultMatchers.status().isOk)
 
         //then
@@ -127,7 +130,7 @@ internal class ContractorControllerTest : IntegrationTest() {
         val initialCount = contractorRepository.findByDeleted(false).size
 
         //when
-        apiHelper.deleteRequest("/contractors/${Int.MAX_VALUE}", RolesDefinition.Employee)
+        apiHelper.deleteRequest("/contractors/${Int.MAX_VALUE}", UserRole.spedytor)
             .andExpect(MockMvcResultMatchers.status().isBadRequest)
 
         //then

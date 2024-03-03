@@ -1,5 +1,5 @@
-package pl.shipping.server.feature.user.employee.exception
+package pl.shipping.server.feature.user.internal.employee.exception
 
-import pl.shipping.server.config.exception.ServerException
+import pl.shipping.server.config.exception.ClientException
 
-class EmployeeException(message: String): ServerException(message)
+class EmployeeException(message: String): ClientException(message)

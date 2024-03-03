@@ -3,7 +3,7 @@ package pl.shipping.server.feature.user.external.client.model
 import jakarta.persistence.*
 import pl.shipping.server.feature.money.model.CompanyBank
 import pl.shipping.server.feature.money.model.InvoiceExchangeType
-import pl.shipping.server.feature.user.contractor.model.Contractor
+import pl.shipping.server.feature.user.external.contractor.model.Contractor
 
 @Entity
 @Table(name = "klient")

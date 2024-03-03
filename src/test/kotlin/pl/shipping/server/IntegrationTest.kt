@@ -8,6 +8,7 @@ import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.test.context.ActiveProfiles
 import org.springframework.test.context.TestPropertySource
 import org.springframework.web.context.WebApplicationContext
+import pl.shipping.server.feature.user.internal.employee.repository.EmployeeRepository
 import pl.shipping.server.utils.ApiHelper
 import pl.shipping.server.utils.DatabaseFixture
 
@@ -30,6 +31,9 @@ abstract class IntegrationTest {
 
     @Autowired
     lateinit var wireMockConfig: WireMockConfig
+
+    @Autowired
+    lateinit var employeeRepository: EmployeeRepository
 
     @AfterEach
     fun cleanup() {

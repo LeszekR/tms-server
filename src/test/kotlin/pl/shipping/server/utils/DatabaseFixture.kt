@@ -2,8 +2,9 @@ package pl.shipping.server.utils
 
 import jakarta.annotation.PostConstruct
 import net.datafaker.Faker
+import org.springframework.context.annotation.DependsOn
 import org.springframework.stereotype.Component
-import pl.shipping.server.config.security.model.RolesDefinition
+import pl.shipping.server.config.security.model.UserRole
 import pl.shipping.server.config.security.service.TokenService
 import pl.shipping.server.feature.location.model.City
 import pl.shipping.server.feature.location.model.CityToZipCode
@@ -19,24 +20,25 @@ import pl.shipping.server.feature.money.model.InvoiceExchangeType
 import pl.shipping.server.feature.money.repository.CompanyBankRepository
 import pl.shipping.server.feature.money.repository.CurrencyRepository
 import pl.shipping.server.feature.money.repository.InvoiceExchangeTypeRepository
-import pl.shipping.server.feature.user.contractor.model.Contractor
-import pl.shipping.server.feature.user.external.driver.model.Driver
-import pl.shipping.server.feature.user.external.driver.repository.DriverRepository
-import pl.shipping.server.feature.user.employee.model.Employee
-import pl.shipping.server.feature.user.employee.repository.EmployeeRepository
+import pl.shipping.server.feature.user.external.contractor.model.Contractor
 import pl.shipping.server.feature.user.external.contractor.model.Address
 import pl.shipping.server.feature.user.external.contractor.repository.AddressRepository
 import pl.shipping.server.feature.user.external.contractor.repository.ContractorRepository
-import pl.shipping.server.feature.user.role.model.UserRole
-import pl.shipping.server.feature.user.role.repository.UserRoleRepository
+import pl.shipping.server.feature.user.external.driver.model.Driver
+import pl.shipping.server.feature.user.external.driver.repository.DriverRepository
+import pl.shipping.server.feature.user.internal.employee.model.Employee
+import pl.shipping.server.feature.user.internal.employee.model.UserPermission
+import pl.shipping.server.feature.user.internal.employee.repository.EmployeeRepository
+import pl.shipping.server.feature.user.internal.employee.repository.UserPermissionRepository
 import java.time.LocalDateTime
 import java.util.stream.IntStream
 import java.util.stream.Stream
 
+@DependsOn("authenticationService") //make sure auth checks roles
 @Component
 class DatabaseFixture(
     private val employeeRepository: EmployeeRepository,
-    private val rolesRepository: UserRoleRepository,
+    private val permissionRepository: UserPermissionRepository,
     private val cityRepository: CityRepository,
     private val currencyRepository: CurrencyRepository,
     private val companyBankRepository: CompanyBankRepository,
@@ -57,7 +59,6 @@ class DatabaseFixture(
 
     @PostConstruct
     private fun insertStaticData() {
-        insertRoles()
         insertUserForEachRole()
         insertDeletedUser()
         insertLocationData()
@@ -91,24 +92,23 @@ class DatabaseFixture(
         }.toList()
     }
 
-    private fun insertRoles() {
-        RolesDefinition.values()
-            .map { UserRole(name = it.value) }
-            .forEach { rolesRepository.save(it) }
-    }
-
     private fun insertUserForEachRole() {
-        rolesRepository.findAll().forEach { prepareEmployee(it.name) }
+        permissionRepository.findAll().forEach { prepareEmployee(it) }
     }
 
-    fun prepareEmployee(roleName: String): Employee {
-        val userRole = rolesRepository.findByName(roleName)!!
+    fun prepareEmployee(userRole: UserRole, deactivated: Boolean = false): Employee {
+        val permission = permissionRepository.findByRole(userRole)!!
+        return prepareEmployee(permission, deactivated)
+    }
+
+    fun prepareEmployee(permission: UserPermission, deactivated: Boolean = false): Employee {
         val emp = Employee(
             firstName = faker.name().firstName(),
             lastName = faker.name().lastName(),
             login = faker.name().username(),
             password = passwordHashed,
-            userRole = userRole,
+            deactivated = deactivated,
+            userPermission = permission,
             email = "email@com.pl"
         )
 
@@ -120,8 +120,8 @@ class DatabaseFixture(
     }
 
     private fun insertDeletedUser(): Employee {
-        val userRole = rolesRepository.findByName(RolesDefinition.Employee.value)!!
-        return employeeRepository.save(prepareEmployee(userRole.name).copy(deactivated = true))
+        val userRole = permissionRepository.findByRole(UserRole.spedytor)!!
+        return employeeRepository.save(prepareEmployee(userRole).copy(deactivated = true))
     }
 
     private fun insertFinancialData() {

@@ -5,7 +5,6 @@ import com.github.tomakehurst.wiremock.WireMockServer
 import com.github.tomakehurst.wiremock.client.WireMock
 import jakarta.annotation.PostConstruct
 import jakarta.annotation.PreDestroy
-import lombok.SneakyThrows
 import org.springframework.stereotype.Component
 
 @Component
@@ -56,7 +55,6 @@ class WireMockConfig(private val objectMapper: ObjectMapper) {
         wireMockServer.verify(callsMade, WireMock.postRequestedFor(WireMock.urlEqualTo(url)))
     }
 
-    @SneakyThrows
     private fun parseToJson(`object`: Any): String {
         return if (`object` is String) `object` else objectMapper.writeValueAsString(`object`)
     }

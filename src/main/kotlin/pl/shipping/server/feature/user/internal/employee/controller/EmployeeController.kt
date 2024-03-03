@@ -1,28 +1,38 @@
-package pl.shipping.server.feature.user.employee.controller
+package pl.shipping.server.feature.user.internal.employee.controller
 
 import org.springframework.web.bind.annotation.*
 import pl.shipping.server.config.security.annotations.AuthorizeOwner
-import pl.shipping.server.feature.user.employee.model.Employee
-import pl.shipping.server.feature.user.employee.service.EmployeeService
+import pl.shipping.server.feature.user.internal.employee.model.Employee
+import pl.shipping.server.feature.user.internal.employee.model.UserPermission
+import pl.shipping.server.feature.user.internal.employee.service.EmployeeService
 
+@AuthorizeOwner
 @RestController
-@RequestMapping("employee")
+@RequestMapping("employees")
 class EmployeeController(private val employeeService: EmployeeService) {
 
     @GetMapping
     fun getAll(): List<Employee> {
-        return employeeService.findAll()
+        return employeeService.getActiveEmployees()
     }
 
-    @AuthorizeOwner
     @PostMapping
     fun save(@RequestBody employee: Employee): Employee {
         return employeeService.save(employee)
     }
 
-    @AuthorizeOwner
     @DeleteMapping("{id}")
     fun disable(@PathVariable id: Int) {
         employeeService.disable(id)
+    }
+
+    @GetMapping("permissions")
+    fun  getAvailablePermissions(): List<UserPermission> {
+        return employeeService.getAllPermissions()
+    }
+
+    @PostMapping("permissions")
+    fun  updatePermission(@RequestBody permission: UserPermission): UserPermission {
+        return employeeService.updatePermission(permission)
     }
 }

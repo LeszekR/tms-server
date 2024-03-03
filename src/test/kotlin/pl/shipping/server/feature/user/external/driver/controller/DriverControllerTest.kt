@@ -1,7 +1,6 @@
 package pl.shipping.server.feature.user.external.driver.controller
 
 import org.assertj.core.api.Assertions.assertThat
-import org.assertj.core.api.Assertions.assertThatThrownBy
 import org.hamcrest.Matchers.hasSize
 import org.hamcrest.Matchers.`is`
 import org.junit.jupiter.api.Test
@@ -10,7 +9,7 @@ import org.springframework.data.repository.findByIdOrNull
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.status
 import pl.shipping.server.IntegrationTest
-import pl.shipping.server.config.security.model.RolesDefinition
+import pl.shipping.server.config.security.model.UserRole
 import pl.shipping.server.feature.user.external.driver.model.Driver
 import pl.shipping.server.feature.user.external.driver.repository.DriverRepository
 
@@ -24,20 +23,22 @@ internal class DriverControllerTest : IntegrationTest() {
         //given
         val expectedNumberOfDrivers = driverRepository.findByDeleted(false).size
         assertThat(expectedNumberOfDrivers).isGreaterThan(0)
+        val employee = employeeRepository.findByUserPermission_Role(UserRole.spedytor).first()
 
         //when, then
-        apiHelper.getRequest("/drivers", RolesDefinition.Employee)
+        apiHelper.getRequest("/drivers", employee)
             .andExpect(jsonPath("$", hasSize<Int>(expectedNumberOfDrivers)))
     }
 
     @Test
     fun `should get all drivers`() {
         //given
-        val expectedNumberOfDrivers = driverRepository.findAll().size
+        val expectedNumberOfDrivers = driverRepository.findByDeleted(false).size
         assertThat(expectedNumberOfDrivers).isGreaterThan(0)
+        val employee = employeeRepository.findByUserPermission_Role(UserRole.spedytor).first()
 
         //when, then
-        apiHelper.getRequest("/drivers?activeOnly=false", RolesDefinition.Employee)
+        apiHelper.getRequest("/drivers", employee)
             .andExpect(jsonPath("$", hasSize<Int>(expectedNumberOfDrivers)))
     }
 
@@ -49,7 +50,7 @@ internal class DriverControllerTest : IntegrationTest() {
         val driverToSave = Driver(firstName = "imie", lastName = "nazwisko", document = "doc", drivingLicence = "prwoJazdy")
 
         //when, then
-        apiHelper.postRequest("/drivers", driverToSave, RolesDefinition.Employee)
+        apiHelper.postRequest("/drivers", driverToSave, UserRole.spedytor)
             .andExpect(status().isOk)
             .andExpect(jsonPath("\$.id").exists())
             .andExpect(jsonPath("\$.firstName", `is`(driverToSave.firstName)))
@@ -69,7 +70,7 @@ internal class DriverControllerTest : IntegrationTest() {
         val dataForUpdate = originalData.copy(firstName = "new name")
 
         //when
-        apiHelper.postRequest("/drivers", dataForUpdate, RolesDefinition.Employee)
+        apiHelper.postRequest("/drivers", dataForUpdate, UserRole.spedytor)
             .andExpect(status().isOk)
             .andExpect(jsonPath("\$.firstName", `is`(dataForUpdate.firstName))) //this changed
             .andExpect(jsonPath("\$.id", `is`(originalData.id)))
@@ -91,7 +92,7 @@ internal class DriverControllerTest : IntegrationTest() {
         val driverToDeactivate = driverRepository.findByDeleted(false)[0]
 
         //when
-        apiHelper.deleteRequest("/drivers/${driverToDeactivate.id}", RolesDefinition.Employee)
+        apiHelper.deleteRequest("/drivers/${driverToDeactivate.id}", UserRole.spedytor)
             .andExpect(status().isOk)
 
         //then
@@ -106,7 +107,7 @@ internal class DriverControllerTest : IntegrationTest() {
         val numberOfActiveDrivers = driverRepository.findByDeleted(false).size
 
         //when
-        apiHelper.deleteRequest("/drivers/${Int.MAX_VALUE}", RolesDefinition.Employee).andExpect(status().isBadRequest)
+        apiHelper.deleteRequest("/drivers/${Int.MAX_VALUE}", UserRole.spedytor).andExpect(status().isBadRequest)
 
         //then
         assertThat(driverRepository.findByDeleted(false).size).isEqualTo(numberOfActiveDrivers)

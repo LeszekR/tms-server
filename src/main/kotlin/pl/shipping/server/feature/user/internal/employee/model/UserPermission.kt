@@ -1,27 +1,27 @@
-package pl.shipping.server.feature.user.role.model
+package pl.shipping.server.feature.user.internal.employee.model
 
 import jakarta.persistence.*
-import lombok.Data
+import pl.shipping.server.config.security.model.UserRole
 
 @Entity
-@Data
 @Table(name = "grupa_uprawnienia")
-data class UserRole(
+data class UserPermission(
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     val id: Short? = null,
-    @Column( name = "nazwa")
-    val name: String,
+    @Column(name = "nazwa")
+    @Enumerated(EnumType.STRING)
+    val role: UserRole,
     @Column( name = "polisa_oc")
     val insurance: Boolean = false,
     @Column( name = "licencja")
     val license: Boolean = false,
     @Column( name = "przew_kj_stala")
-    val noIdeaTodo: Boolean = false,
+    val constantQuality: Boolean = false,
     @Column( name = "przew_kj_tymcz")
-    val noIdeaTodo2: Boolean = false,
+    val temporaryQuality: Boolean = false, //todo
     @Column( name = "przew_prior_grozny")
-    val dangerousPriorityShipper: Boolean = false,
+    val dangerousShipper: Boolean = false,
     @Column( name = "limit_staly")
     val constantLimit: Boolean = false,
     @Column( name = "limit_tymcz")
