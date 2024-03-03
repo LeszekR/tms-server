@@ -7,6 +7,7 @@ import pl.shipping.server.feature.user.internal.employee.model.UserPermission
 
 interface EmployeeRepository : JpaRepository<Employee, Int> {
     fun findByLogin(login: String): Employee?
+    fun countByLogin(login: String): Long
     fun findByUserPermission_Role(role: UserRole): List<Employee>
     fun countByUserPermission_RoleAndDeactivated(role: UserRole, deactivated: Boolean): Int
     fun findFirstByUserPermissionAndDeactivated(role: UserPermission, deactivated: Boolean): Employee?

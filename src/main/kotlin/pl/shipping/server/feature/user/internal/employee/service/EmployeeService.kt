@@ -40,13 +40,20 @@ class EmployeeService(
     fun save(employee: Employee): Employee {
         val isNewToRegister = employee.id == null
 
-        if(isNewToRegister) {
+        if (isNewToRegister) {
+            validateLoginIsUnique(employee)
             val title = "Witaj ${employee.firstName} ${employee.lastName}"
             val content = "Zostałeś zarejetrowany w programie. Twoje tymczasowe hasło to: ${employee.password}"
             mailService.sendMail(employee.email, title, content)
         }
 
         return employeeRepository.save(employee.copy(password = TokenService.hashPassword(employee.password)))
+    }
+
+    private fun validateLoginIsUnique(employee: Employee) {
+        if (employeeRepository.countByLogin(employee.login) > 0) {
+            throw EmployeeException("Login ${employee.login} już istnieje w bazie danych")
+        }
     }
 
     fun getAllPermissions(): List<UserPermission> {

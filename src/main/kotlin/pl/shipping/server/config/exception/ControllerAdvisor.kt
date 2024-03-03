@@ -1,7 +1,9 @@
 package pl.shipping.server.config.exception
 
 import jakarta.annotation.Priority
+import org.hibernate.exception.ConstraintViolationException
 import org.slf4j.LoggerFactory
+import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.security.access.AccessDeniedException
@@ -22,6 +24,11 @@ class ControllerAdvisor {
     @ExceptionHandler(AccessDeniedException::class)
     fun handleAuthorisationException(exception: AccessDeniedException): ResponseEntity<String> {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(exception.message)
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException::class)
+    fun handleAuthorisationException(exception: DataIntegrityViolationException): ResponseEntity<String> {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body((exception.cause as ConstraintViolationException).sqlException.message)
     }
 
     @ExceptionHandler(ClientException::class)
