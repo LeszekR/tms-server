@@ -1,7 +1,6 @@
 package pl.shipping.server.feature.user.external.contractor.model
 
 import jakarta.persistence.*
-import pl.shipping.server.feature.user.external.contractor.model.Address
 import java.time.LocalDate
 import java.time.LocalDateTime
 

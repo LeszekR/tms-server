@@ -9,7 +9,7 @@ import pl.shipping.server.feature.user.external.contractor.model.Contractor
 @Table(name = "klient")
 data class Client(
     @Id
-    val id: Int,
+    val id: Int? = null,
     @OneToOne(cascade = [CascadeType.PERSIST])
     @JoinColumn(name = "id")
     val contractor: Contractor,
