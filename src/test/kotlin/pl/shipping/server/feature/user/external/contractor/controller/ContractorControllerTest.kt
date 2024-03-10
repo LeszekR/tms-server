@@ -9,8 +9,8 @@ import org.springframework.test.web.servlet.result.MockMvcResultMatchers
 import pl.shipping.server.IntegrationTest
 import pl.shipping.server.config.security.model.UserRole
 import pl.shipping.server.feature.location.repository.CityToZipCodeRepository
-import pl.shipping.server.feature.user.external.contractor.model.Contractor
 import pl.shipping.server.feature.user.external.contractor.model.Address
+import pl.shipping.server.feature.user.external.contractor.model.Contractor
 import pl.shipping.server.feature.user.external.contractor.repository.ContractorRepository
 import java.time.LocalDateTime
 
