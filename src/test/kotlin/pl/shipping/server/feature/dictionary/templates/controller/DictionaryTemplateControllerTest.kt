@@ -77,7 +77,7 @@ class DictionaryTemplateControllerTest : IntegrationTest() {
         val fixedCount = fixedRepository.count()
         val textCount = textRepository.count()
 
-        val updated = existing.copy(dictionaryText = existing.dictionaryText.copy(textPl = "nowy"))
+        val updated = existing.copy(dictionaryText = existing.dictionaryText?.copy(textPl = "nowy"))
 
         //when
         apiHelper.postRequest(fixedUrl, updated, boss)

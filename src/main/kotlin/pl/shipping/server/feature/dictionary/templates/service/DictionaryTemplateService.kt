@@ -24,14 +24,14 @@ class DictionaryTemplateService(
     }
 
     fun getVariable(): List<DictionaryTemplateVariable> {
-        TODO("Not yet implemented")
+       return variableRepository.findAll()
     }
 
     fun upsertVariable(entity: DictionaryTemplateVariable): DictionaryTemplateVariable {
-        TODO("Not yet implemented")
+       return variableRepository.save(entity)
     }
 
     fun deleteVariable(id: Int) {
-        TODO("Not yet implemented")
+        variableRepository.deleteById(id)
     }
 }

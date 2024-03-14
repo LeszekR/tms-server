@@ -26,6 +26,7 @@ class DictionaryTextControllerTest : IntegrationTest() {
     fun prepare() {
         boss = databaseFixture.getEmployees().first { it.userPermission.role == UserRole.szef }
     }
+
     @AfterEach
     fun cleanupInvoiceDictionaries() {
         salesRepository.deleteAll()
@@ -37,7 +38,7 @@ class DictionaryTextControllerTest : IntegrationTest() {
         val salesInvoiceDictionary = invoiceFixture.prepareSalesDictionary()
 
         //when, then
-        apiHelper.getRequest("/dictionary/texts/${salesInvoiceDictionary.dictionaryText.id}", boss)
+        apiHelper.getRequest("/dictionary/texts/${salesInvoiceDictionary.dictionaryText?.id}", boss)
             .andExpect(MockMvcResultMatchers.status().isOk)
             .andExpect(MockMvcResultMatchers.jsonPath("$.textPl", Matchers.equalTo(DictionaryTextFixture.textPl)))
     }

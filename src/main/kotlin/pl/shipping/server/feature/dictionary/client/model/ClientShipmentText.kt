@@ -13,10 +13,10 @@ data class ClientShipmentText(
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false, cascade = [CascadeType.ALL])
     @JoinColumn(name = "dictionary_text_id", nullable = false)
-    val dictionaryText: DictionaryText,
+    val dictionaryText: DictionaryText?,
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "customer_id")
-    val customer: Client
+    val customer: Client?
 )
 

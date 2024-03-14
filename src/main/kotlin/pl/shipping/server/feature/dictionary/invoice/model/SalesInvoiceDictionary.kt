@@ -12,7 +12,7 @@ data class SalesInvoiceDictionary(
 
     @OneToOne(fetch = FetchType.LAZY, optional = false, cascade = [CascadeType.ALL])
     @JoinColumn(name = "dictionary_text_id", nullable = false, unique = true,)
-    val dictionaryText: DictionaryText,
+    val dictionaryText: DictionaryText?,
 
     @Column(name = "account_assign", nullable = false)
     val accountAssign: String
