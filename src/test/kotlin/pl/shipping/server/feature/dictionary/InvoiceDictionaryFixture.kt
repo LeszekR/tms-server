@@ -15,7 +15,7 @@ class InvoiceDictionaryFixture(
     fun prepareCostDictionary(): CostInvoiceDictionary {
         return costRepository.save(
             CostInvoiceDictionary(
-                dictionaryText = DictionaryTextFixture.createText(),
+                dictionaryText = DictionaryFixture.createText(),
                 accountAssign = "assigned"
             )
         )
@@ -24,7 +24,7 @@ class InvoiceDictionaryFixture(
     fun prepareSalesDictionary(): SalesInvoiceDictionary {
         return salesRepository.save(
             SalesInvoiceDictionary(
-                dictionaryText = DictionaryTextFixture.createText(),
+                dictionaryText = DictionaryFixture.createText(),
                 accountAssign = "assigned"
             )
         )

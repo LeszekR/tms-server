@@ -1,5 +1,6 @@
 package pl.shipping.server.feature.user.external.contractor.service
 
+import jakarta.transaction.Transactional
 import org.springframework.stereotype.Service
 import pl.shipping.server.feature.user.external.contractor.model.Contractor
 import pl.shipping.server.feature.user.external.contractor.repository.ContractorRepository
@@ -17,6 +18,7 @@ class ContractorService(
         else contractorRepository.findAll()
     }
 
+    @Transactional
     fun upsert(contractor: Contractor): Contractor {
         val validated = contractor.copy(vatUpToDate = vatService.checkContractor(contractor))
         return contractorRepository.save(validated)

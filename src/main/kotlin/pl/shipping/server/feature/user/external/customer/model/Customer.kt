@@ -1,13 +1,18 @@
-package pl.shipping.server.feature.user.external.client.model
+package pl.shipping.server.feature.user.external.customer.model
 
 import jakarta.persistence.*
+import pl.shipping.server.feature.user.external.contractor.model.Contractor
 
 @Entity
 @Table(name = "klient")
-data class Client(
+data class Customer(
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     val id: Int? = null,
+
+    @OneToOne(cascade = [CascadeType.MERGE])
+    @MapsId
+    @JoinColumn(name = "id")
+    val contractor: Contractor,
 
     @Column(name = "klient_priorytet", nullable = false)
     val clientPriority: Short = 2,
@@ -64,7 +69,7 @@ data class Client(
     val requiresDriver: Boolean = false,
 
     @Column(name = "wymaga_nr_rej", nullable = false)
-    val requiresRegistrationNumber: Boolean = false,
+    val requiresRegistrationNumber: Boolean? = false,
 
     @Column(name = "nasz_bank_pln", nullable = false)
     val ourBankPLN: String = "Citi",
@@ -79,13 +84,13 @@ data class Client(
     val ourBankSEK: String = "Citi",
 
     @Column(name = "term_zal_wymagany", nullable = false)
-    val prepaymentTermRequired: Short = 0,
+    val prepaymentTermRequired: Short? = 0,
 
     @Column(name = "term_rozl_wymagany", nullable = false)
-    val settlementTermRequired: Short = 0,
+    val settlementTermRequired: Short? = 0,
 
     @Column(name = "max_spozn_metryki", nullable = false)
-    val maxDelayMetrics: Int = 0,
+    val maxDelayMetrics: Int? = 0,
 
     @Column(name = "data_wal_transp", nullable = false)
     val transportCurrencyDate: String,

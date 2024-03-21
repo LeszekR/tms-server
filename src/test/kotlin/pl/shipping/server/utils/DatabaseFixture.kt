@@ -1,6 +1,7 @@
 package pl.shipping.server.utils
 
 import jakarta.annotation.PostConstruct
+import jakarta.transaction.Transactional
 import net.datafaker.Faker
 import org.springframework.context.annotation.DependsOn
 import org.springframework.stereotype.Component
@@ -24,6 +25,8 @@ import pl.shipping.server.feature.user.external.contractor.model.Address
 import pl.shipping.server.feature.user.external.contractor.model.Contractor
 import pl.shipping.server.feature.user.external.contractor.repository.AddressRepository
 import pl.shipping.server.feature.user.external.contractor.repository.ContractorRepository
+import pl.shipping.server.feature.user.external.customer.model.Customer
+import pl.shipping.server.feature.user.external.customer.repository.CustomerRepository
 import pl.shipping.server.feature.user.external.driver.model.Driver
 import pl.shipping.server.feature.user.external.driver.repository.DriverRepository
 import pl.shipping.server.feature.user.internal.employee.model.Employee
@@ -49,12 +52,13 @@ class DatabaseFixture(
     private val zipCodeRepository: ZipCodeRepository,
     private val cityToZipCodeRepository: CityToZipCodeRepository,
     private val countryRepository: CountryRepository,
+    private val customerRepository: CustomerRepository,
 ) {
 
     companion object {
         const val password = "witaj"
         val passwordHashed = TokenService.hashPassword(password)
-        private val faker = Faker()
+        val faker = Faker()
     }
 
     @PostConstruct
@@ -67,14 +71,14 @@ class DatabaseFixture(
         insertContractors()
     }
 
-   private fun insertLocationData() {
+    private fun insertLocationData() {
         val countries = countryRepository.saveAll(
             mutableListOf(
                 Country("PL", "Polska", "PL"),
                 Country("DE", "Niemcy", "DE"),
                 Country("SE", "Szwecja", "SE"),
             )
-       )
+        )
 
         val zipCodes = countries
             .map { country -> ZipCode(id = "${country.countryCode}-1", country = country, "${country.countryCode}1") }
@@ -87,8 +91,8 @@ class DatabaseFixture(
             .toList()
 
 
-        val cityToZip: List<CityToZipCode> = zipCodes.flatMap { zip -> cities.map {
-            city -> cityToZipCodeRepository.save(CityToZipCode(city = city, zipCode = zip)) }
+        val cityToZip: List<CityToZipCode> = zipCodes.flatMap { zip ->
+            cities.map { city -> cityToZipCodeRepository.save(CityToZipCode(city = city, zipCode = zip)) }
         }.toList()
     }
 
@@ -148,37 +152,56 @@ class DatabaseFixture(
             .forEach { driverRepository.save(it) }
     }
 
+    @Transactional
     fun insertContractors(numberOfContractors: Int = 2, deleted: Boolean? = null): List<Contractor> {
         val cityToZipCode = cityToZipCodeRepository.findAll()[0]
 
         return IntStream.rangeClosed(1, numberOfContractors)
             .mapToObj {
                 val deletionStatus = deleted ?: (it % 2 > 0)
-
-                val address = Address(
-                    name = faker.company().name(),
-                    zipCode2 = "100",
-                    building = "building $it",
-                    apartment = "aparment $it",
-                    street = "street $it",
-                    cityToZipCode = cityToZipCode
-                )
-
-                Contractor(
-                    deleted = deletionStatus,
-                    lastUsed = LocalDateTime.now(),
-                    shortName = faker.company().name(),
-                    language = "PL",
-                    markets = "PL",
-                    vatId = faker.company().suffix(),
-                    contactAddress = address,
-                    office = address,
-                    symfName = "symfName $it",
-                    vatVerificationDate = LocalDateTime.now()
-                )
+                prepareContractor(cityToZipCode, deletionStatus)
             }
             .map { contractorRepository.save(it) }
             .toList()
+    }
+
+    private fun prepareContractor(cityToZipCode: CityToZipCode, deletionStatus: Boolean = false): Contractor {
+        val address = Address(
+            name = faker.company().name(),
+            zipCode2 = faker.address().zipCode(),
+            building = faker.address().buildingNumber(),
+            apartment = faker.address().streetAddressNumber(),
+            street = faker.address().streetName(),
+            cityToZipCode = cityToZipCode
+        )
+
+        return Contractor(
+            deleted = deletionStatus,
+            lastUsed = LocalDateTime.now(),
+            shortName = faker.company().name(),
+            language = "PL",
+            markets = "PL",
+            vatId = faker.company().suffix(),
+            contactAddress = address,
+            office = address,
+            symfName = "symfName x",
+            vatVerificationDate = LocalDateTime.now()
+        )
+    }
+
+    @Transactional
+    fun insertCustomer(): Customer {
+        val cityToZipCode = cityToZipCodeRepository.findAll().first()
+        val contractor = contractorRepository.save(prepareContractor(cityToZipCode))
+
+        val customer = Customer(
+            contractor = contractor,
+            clientForeignExchange = "PL",
+            regularCurrencyDate = "test",
+            transportCurrencyDate = "asd",
+        )
+
+        return  customerRepository.save(customer)
     }
 }
 
