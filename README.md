@@ -9,23 +9,24 @@
 
 ## Table of contents
 - [Intro](#intro)
-- [Wymagania](#requirements)
-- [Przygotowanie środowiska lokalnego](#przygotowanie-środowiska-lokalnego)
+- [Requirements](#requirements)
+- [How to run locally](#how-to-run-locally)
 - [Liquibase](#liquibase)
 
 
-### Intro 
+### Intro
 Shipping Server. More info soon
 
 
-### Wymagania 
-JDK 17, Maven 3.6+, PostgresDB
+### Requirements
+JDK 17, Maven 3.6+, PostgresDB (optional, more info in [How to run locally](#how-to-run-locally))
 
-### Przygotowanie środowiska lokalnego
+### How to run locally
+First you need to prepare database in order to work locally. Assuming you have a working database, go to [shipping files repository](https://gitlab.com/spelema/shipping_support_files)
+and follow the instructions on how to prepare local DB. 
+
 In `src/main/java/resources` lookup for `application-dev.yml_template`. Make a copy of it called `application-dev.yml`.
 This file is included in the .gitignore, so you can safely put your private setup there like db password without fear of committing the file by mistake.
-TODO add support for zonky in dev profile
-
 
 ### Liquibase
 Wszystkie zmiany bazodanowe muszą być wprowadzone za pomocą liquibase. 
@@ -45,12 +46,13 @@ Changelog dev ma zastosowanie jedynie pod testy integracyjne oraz przygotowanie 
   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
 
     <changeSet id="XX" author="YYY">
-        <!--  TUTAJ ZMIANY    -->
+        <!--  CHANGES HERE    -->
     </changeSet>
 </databaseChangeLog>
 
 ```
 XX - numer zadania z gitlaba
 YYY - nick autora
+
 
 3. Do pliku `db.changelog-master.xml` dodaj następującą linijkę:  `<include file="db.changelog-XX.xml" relativeToChangelogFile="true"/>`

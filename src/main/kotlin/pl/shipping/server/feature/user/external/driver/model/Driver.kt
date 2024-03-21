@@ -2,7 +2,7 @@ package pl.shipping.server.feature.user.external.driver.model
 
 import jakarta.persistence.*
 import pl.shipping.server.feature.messaging.model.MailingHistory
-import java.time.LocalDateTime
+import java.time.LocalDate
 
 @Entity
 @Table(name = "kierowca")
@@ -14,7 +14,7 @@ data class Driver(
     @Column(name = "skasowany")
     val deleted: Boolean = false,
     @Column(name = "czas_ost_wykorz")
-    val lastUsed: LocalDateTime? = null,
+    val lastUsed: LocalDate? = null,
     @Column(name = "uwagi")
     val comments: String? = null,
     @Column(name = "imie")

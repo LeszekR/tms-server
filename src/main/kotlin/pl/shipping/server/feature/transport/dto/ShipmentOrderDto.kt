@@ -6,8 +6,8 @@ import java.time.LocalDateTime
 
 data class ShipmentOrderDto(
     val id: Int?,
-    val correctiveInvoiceNumber: Short,
-    val temporaryNumber: Int,
+    val correctiveInvoiceNumber: Short?,
+    val temporaryNumber: Int?,
     val type: String,
     val published: LocalDateTime = LocalDateTime.now(),
     val created: LocalDateTime = LocalDateTime.now(),

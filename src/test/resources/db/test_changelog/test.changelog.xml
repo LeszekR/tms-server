@@ -6,5 +6,5 @@
         <sqlFile path="schema-init.sql" relativeToChangelogFile="true" />
     </changeSet>
 
-    <include file="../prod/db.changelog-master.xml" relativeToChangelogFile="true"/>
+    <include file="classpath:db/changelog/db.changelog-master.xml"/>
 </databaseChangeLog>
