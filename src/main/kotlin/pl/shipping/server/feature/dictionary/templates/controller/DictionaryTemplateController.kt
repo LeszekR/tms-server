@@ -4,6 +4,8 @@ import org.springframework.web.bind.annotation.*
 import pl.shipping.server.feature.dictionary.DictionaryShared
 import pl.shipping.server.feature.dictionary.templates.model.DictionaryTemplateFixed
 import pl.shipping.server.feature.dictionary.templates.model.DictionaryTemplateVariable
+import pl.shipping.server.feature.dictionary.templates.model.types.DictionaryGroup
+import pl.shipping.server.feature.dictionary.templates.model.types.DictionaryType
 import pl.shipping.server.feature.dictionary.templates.service.DictionaryTemplateService
 
 @RestController
@@ -35,8 +37,18 @@ class DictionaryTemplateController(private val service: DictionaryTemplateServic
         return service.upsertVariable(entity)
     }
 
-    @DeleteMapping(DictionaryShared.VARIABLE_PATH + "{id}")
+    @DeleteMapping(DictionaryShared.VARIABLE_PATH + "/{id}")
     fun deleteVariable(@PathVariable id: Int) {
         service.deleteVariable(id)
+    }
+
+    @GetMapping("groups")
+    fun getGroups(): List<DictionaryGroup> {
+        return service.getGroups()
+    }
+
+    @GetMapping("types")
+    fun getTypes(): List<DictionaryType> {
+        return service.getTypes()
     }
 }

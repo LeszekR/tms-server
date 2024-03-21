@@ -8,7 +8,6 @@ import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers
 import pl.shipping.server.IntegrationTest
 import pl.shipping.server.config.security.model.UserRole
-import pl.shipping.server.feature.dictionary.DictionaryTextFixture
 import pl.shipping.server.feature.dictionary.InvoiceDictionaryFixture
 import pl.shipping.server.feature.dictionary.invoice.repository.SalesInvoiceDictionaryRepository
 import pl.shipping.server.feature.user.internal.employee.model.Employee
@@ -40,6 +39,7 @@ class DictionaryTextControllerTest : IntegrationTest() {
         //when, then
         apiHelper.getRequest("/dictionary/texts/${salesInvoiceDictionary.dictionaryText?.id}", boss)
             .andExpect(MockMvcResultMatchers.status().isOk)
-            .andExpect(MockMvcResultMatchers.jsonPath("$.textPl", Matchers.equalTo(DictionaryTextFixture.textPl)))
+            .andExpect(MockMvcResultMatchers.jsonPath("$.textPl", Matchers.equalTo(salesInvoiceDictionary.dictionaryText!!.textPl)))
+            .andExpect(MockMvcResultMatchers.jsonPath("$.textEn", Matchers.equalTo(salesInvoiceDictionary.dictionaryText!!.textEn)))
     }
 }

@@ -9,7 +9,8 @@ import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers
 import pl.shipping.server.IntegrationTest
 import pl.shipping.server.config.security.model.UserRole
-import pl.shipping.server.feature.dictionary.DictionaryTextFixture
+import pl.shipping.server.feature.dictionary.DictionaryFixture
+import pl.shipping.server.feature.dictionary.DictionaryShared
 import pl.shipping.server.feature.dictionary.InvoiceDictionaryFixture
 import pl.shipping.server.feature.dictionary.invoice.model.CostInvoiceDictionary
 import pl.shipping.server.feature.dictionary.invoice.model.SalesInvoiceDictionary
@@ -20,14 +21,16 @@ import pl.shipping.server.feature.user.internal.employee.model.Employee
 
 class InvoiceDictionaryControllerTest : IntegrationTest() {
 
-    val baseUrl = "/dictionary/invoices"
-    val salesUrl = "${baseUrl}/sales"
-    val costsUrl = "${baseUrl}/costs"
+    val baseUrl = "/${DictionaryShared.ROOT_PATH}/invoices"
+    val salesUrl = "${baseUrl}/${DictionaryShared.INVOICE_SALES_PATH}"
+    val costsUrl = "${baseUrl}/${DictionaryShared.INVOICE_COSTS_PATH}"
 
     @Autowired
     lateinit var costRepository: CostInvoiceDictionaryRepository
+
     @Autowired
     lateinit var salesRepository: SalesInvoiceDictionaryRepository
+
     @Autowired
     lateinit var textRepository: DictionaryTextRepository
 
@@ -65,7 +68,8 @@ class InvoiceDictionaryControllerTest : IntegrationTest() {
         val initialDictionaryCount = salesRepository.count()
         val initialTextCount = textRepository.count()
 
-        val newToSave = SalesInvoiceDictionary(dictionaryText = DictionaryTextFixture.createText(), accountAssign = "assigned")
+        val newToSave =
+            SalesInvoiceDictionary(dictionaryText = DictionaryFixture.createText(), accountAssign = "assigned")
 
         //when
         apiHelper.postRequest(salesUrl, newToSave, boss)
@@ -127,7 +131,8 @@ class InvoiceDictionaryControllerTest : IntegrationTest() {
     fun `should insert costs invoice dictionary`() {
         //given
         val initialDbCount = costRepository.count()
-        val newToSave = CostInvoiceDictionary(dictionaryText =  DictionaryTextFixture.createText(), accountAssign = "assigned")
+        val newToSave =
+            CostInvoiceDictionary(dictionaryText = DictionaryFixture.createText(), accountAssign = "assigned")
 
         //when
         apiHelper.postRequest(costsUrl, newToSave, boss)
