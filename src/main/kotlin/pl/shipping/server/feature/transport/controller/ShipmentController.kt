@@ -1,38 +1,23 @@
 package pl.shipping.server.feature.transport.controller
 
-import org.springframework.http.HttpStatus
-import org.springframework.http.ResponseEntity
-import org.springframework.web.bind.annotation.*
-import pl.shipping.server.feature.transport.dto.ShipmentTransportDto
+import org.springframework.web.bind.annotation.GetMapping
+import org.springframework.web.bind.annotation.RequestMapping
+import org.springframework.web.bind.annotation.RestController
+import pl.shipping.server.feature.transport.model.ShipmentOrder
+import pl.shipping.server.feature.transport.model.ShipmentTransport
 import pl.shipping.server.feature.transport.service.ShipmentService
 
 @RestController
 @RequestMapping("shipment")
 class ShipmentController(private val shipmentService: ShipmentService) {
 
-    @GetMapping
-    fun getAll(
-        @RequestParam(required = false, defaultValue = "0") page: Int,
-        @RequestParam(required = false, defaultValue = "10") size: Int
-    ): ResponseEntity<List<ShipmentTransportDto>> {
-        return if (size > MAX_REQUEST_SIZE) requestTooLarge
-        else ResponseEntity.ok(shipmentService.getAll(page, size))
+    @GetMapping("orders")
+    fun getOrders(): List<ShipmentOrder> {
+        return shipmentService.getOrders()
     }
 
-    @PostMapping
-    fun save(@RequestBody orderDto: ShipmentTransportDto): ShipmentTransportDto {
-        return shipmentService.save(orderDto)
-    }
-
-    @DeleteMapping("{id}")
-    fun cancel(@PathVariable id: Int) {
-        shipmentService.cancel(id)
-    }
-
-    companion object {
-        const val MAX_REQUEST_SIZE = 200
-        private val requestTooLarge: ResponseEntity<List<ShipmentTransportDto>> = ResponseEntity
-                .status(HttpStatus.PAYLOAD_TOO_LARGE)
-                .build()
+    @GetMapping("transports")
+    fun getTransports(): List<ShipmentTransport> {
+        return shipmentService.getTransports()
     }
 }

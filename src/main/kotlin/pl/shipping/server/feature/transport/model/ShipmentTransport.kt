@@ -1,6 +1,5 @@
 package pl.shipping.server.feature.transport.model
 
-import com.fasterxml.jackson.annotation.JsonIgnore
 import jakarta.persistence.*
 import java.time.LocalDate
 import java.time.LocalTime
@@ -14,10 +13,8 @@ data class ShipmentTransport(
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     val id: Int? = null,
 
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_zlec")
-    @JsonIgnore
-    val shipmentOrder: ShipmentOrder,
+    @Column(name = "id_zlec")
+    val shipmentOrderId: Int,
 
     @Column(name = "rynek")
     val market: String? = null,
