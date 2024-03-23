@@ -21,6 +21,12 @@ import pl.shipping.server.feature.money.model.InvoiceExchangeType
 import pl.shipping.server.feature.money.repository.CompanyBankRepository
 import pl.shipping.server.feature.money.repository.CurrencyRepository
 import pl.shipping.server.feature.money.repository.InvoiceExchangeTypeRepository
+import pl.shipping.server.feature.transport.model.ShipmentOrder
+import pl.shipping.server.feature.transport.model.ShipmentTransport
+import pl.shipping.server.feature.transport.model.ShipmentType
+import pl.shipping.server.feature.transport.repository.ShipmentOrderRepository
+import pl.shipping.server.feature.transport.repository.ShipmentTransportRepository
+import pl.shipping.server.feature.transport.repository.ShipmentTypeRepository
 import pl.shipping.server.feature.user.external.contractor.model.Address
 import pl.shipping.server.feature.user.external.contractor.model.Contractor
 import pl.shipping.server.feature.user.external.contractor.repository.AddressRepository
@@ -54,6 +60,9 @@ class DatabaseFixture(
     private val cityToZipCodeRepository: CityToZipCodeRepository,
     private val countryRepository: CountryRepository,
     private val customerRepository: CustomerRepository,
+    private val shipmentTypeRepository: ShipmentTypeRepository,
+    private val shipmentOrderRepository: ShipmentOrderRepository,
+    private val shipmentTransportRepository: ShipmentTransportRepository,
 ) {
 
     companion object {
@@ -70,6 +79,11 @@ class DatabaseFixture(
         insertFinancialData()
         insertDrivers()
         insertContractors()
+        insertShipmentTypes()
+    }
+
+    private fun insertShipmentTypes() {
+        ShipmentType.getAll().forEach{shipmentTypeRepository.save(ShipmentType(name = it))}
     }
 
     private fun insertLocationData() {
@@ -203,6 +217,22 @@ class DatabaseFixture(
         )
 
         return  customerRepository.save(customer)
+    }
+
+    @Transactional
+    fun insertOrderData() {
+        val customerId: Int = customerRepository.findAll().firstOrNull()?.id ?: insertCustomer().id!!
+        val shipmentOrder = shipmentOrderRepository.save(ShipmentOrder(type = ShipmentType.trp, customerId = customerId))
+
+        /*
+        *
+        * select  from zlecenie_trp where nr_zlec_naszego = 1904944;
+        * FK -> id_zlec = 16960, PK nr_zlec_naszego= 1904944
+        * select * from zlecenie where id = 16960;
+        *shipmentTransportRepository.save(ShipmentTransport(shipmentOrderId = 456, market = faker.commerce().productName()))
+        * */
+        val shipmentTransport = ShipmentTransport(id = shipmentOrder.id!!, shipmentOrderId = shipmentOrder.id!!, market = faker.commerce().productName(),)
+        shipmentTransportRepository.save(shipmentTransport)
     }
 }
 
