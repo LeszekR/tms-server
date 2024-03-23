@@ -2839,7 +2839,7 @@ ALTER TABLE grupa_uzytkownikow OWNER TO rm;
 CREATE TABLE kierowca (
     id integer DEFAULT nextval(('public.kierowca_id_seq'::text)::regclass) NOT NULL,
     skasowany boolean DEFAULT false NOT NULL,
-    czas_ost_wykorz timestamp without time zone,
+    czas_ost_wykorz date,
     uwagi character varying,
     imie character varying NOT NULL,
     nazwisko character varying NOT NULL,

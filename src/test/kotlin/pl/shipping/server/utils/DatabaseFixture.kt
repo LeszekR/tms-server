@@ -33,6 +33,7 @@ import pl.shipping.server.feature.user.internal.employee.model.Employee
 import pl.shipping.server.feature.user.internal.employee.model.UserPermission
 import pl.shipping.server.feature.user.internal.employee.repository.EmployeeRepository
 import pl.shipping.server.feature.user.internal.employee.repository.UserPermissionRepository
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.stream.IntStream
 import java.util.stream.Stream
@@ -142,7 +143,7 @@ class DatabaseFixture(
                 val deleted: Boolean = it % 2 > 0
                 Driver(
                     deleted = deleted,
-                    lastUsed = LocalDateTime.now(),
+                    lastUsed = LocalDate.now(),
                     firstName = faker.name().firstName(),
                     lastName = faker.name().lastName(),
                     drivingLicence = "drivingLicense$it",

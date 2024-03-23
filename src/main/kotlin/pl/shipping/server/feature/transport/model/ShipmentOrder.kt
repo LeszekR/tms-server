@@ -12,10 +12,10 @@ data class ShipmentOrder (
     val id: Int?,
 
     @Column(name = "nr_kor")
-    val correctiveInvoiceNumber: Short,
+    val correctiveInvoiceNumber: Short?,
 
     @Column(name = "nr_tymcz")
-    val temporaryNumber: Int,
+    val temporaryNumber: Int?,
 
     @Column(name = "zlec_typ")
     val type: String,
