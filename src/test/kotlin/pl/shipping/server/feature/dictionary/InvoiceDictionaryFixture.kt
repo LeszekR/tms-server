@@ -16,7 +16,7 @@ class InvoiceDictionaryFixture(
         return costRepository.save(
             CostInvoiceDictionary(
                 dictionaryText = DictionaryFixture.createText(),
-                accountAssign = "assigned"
+                invoiceEntryCategory = 1
             )
         )
     }
@@ -25,7 +25,7 @@ class InvoiceDictionaryFixture(
         return salesRepository.save(
             SalesInvoiceDictionary(
                 dictionaryText = DictionaryFixture.createText(),
-                accountAssign = "assigned"
+                invoiceEntryCategory = 1
             )
         )
     }

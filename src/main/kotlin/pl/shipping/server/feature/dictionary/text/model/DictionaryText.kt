@@ -13,5 +13,5 @@ data class DictionaryText(
     val textPl: String,
 
     @Column(name = "text_en", nullable = false, unique = true)
-    val textEn: String
+    val textEn: String,
 )

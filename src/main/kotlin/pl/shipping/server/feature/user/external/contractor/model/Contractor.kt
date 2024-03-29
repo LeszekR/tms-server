@@ -19,9 +19,9 @@ data class Contractor(
     @Column(name = "nazwa_skrocona")
     val shortName: String,
     @Column(name = "jezyk")
-    val language: String,
+    val language: String?,
     @Column(name = "rynki")
-    val markets: String,
+    val markets: String?,
     @Column(name = "uwagi")
     val comments: String? = null,
     @Column(name = "nr_rejestrowy_typ")
@@ -33,17 +33,17 @@ data class Contractor(
     @Column(name = "vat_aktual")
     val vatUpToDate: Boolean = true,
     @Column(name = "vat_weryf_czas")
-    val vatVerificationDate: LocalDateTime,
+    val vatVerificationDate: LocalDateTime = LocalDateTime.parse("1999-01-01T10:00:00"),
     @Column(name = "symf_nazwa")
-    val symfName: String,
+    val symfName: String?,
     @Column(name = "symf_konto_rozrach")
     val symfAccount: String? = null,
     @Column(name = "nazwa_lim")
     val limName: String? = null,
     @OneToOne(cascade = [CascadeType.ALL])
     @JoinColumn(name = "id_adres_siedz")
-    val office: Address,
+    val office: Address?,
     @OneToOne(cascade = [CascadeType.ALL])
     @JoinColumn(name = "id_adres_krsp")
-    val contactAddress: Address,
+    val contactAddress: Address?,
 )

@@ -14,7 +14,7 @@ data class CostInvoiceDictionary(
     @JoinColumn(name = "dictionary_text_id", nullable = false, unique = true)
     val dictionaryText: DictionaryText,
 
-    @Column(name = "account_assign", nullable = false)
-    val accountAssign: String
+    @Column(name = "inv_entry_category_id", nullable = false)
+    val invoiceEntryCategory: Int
 )
 

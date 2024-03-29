@@ -15,6 +15,9 @@ data class CustomerShipmentDictionary(
     val dictionaryText: DictionaryText,
 
     @Column(name = "customer_id")
-    val customerId: Int
+    val customerId: Int,
+
+    @Column(name = "formprint_field_ingredient_id")
+    val fieldIngredientId: Int
 )
 
