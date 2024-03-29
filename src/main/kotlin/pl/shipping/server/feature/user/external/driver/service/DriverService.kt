@@ -8,7 +8,7 @@ import pl.shipping.server.feature.user.external.driver.repository.DriverReposito
 @Service
 class DriverService(private val driverRepository: DriverRepository) {
     fun getList(activeOnly: Boolean): List<Driver> {
-        return if (activeOnly) driverRepository.findByDeleted(false)
+        return if (activeOnly) driverRepository.findByDeletedOrderByLastName(false)
         else driverRepository.findAll()
     }
 
