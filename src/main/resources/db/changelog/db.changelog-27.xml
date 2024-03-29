@@ -8,9 +8,5 @@
     <changeSet id="dictionary tables and data initialization" author="zarzur">
         <sqlFile path="./sql/dictionary/db.changelog-27-tables.sql" relativeToChangelogFile="true"/>
         <sqlFile path="./sql/dictionary/db.changelog-27-enums.sql" relativeToChangelogFile="true"/>
-        <sqlFile path="./sql/dictionary/db.changelog-27-page_arctic.sql" relativeToChangelogFile="true"/>
-        <sqlFile path="./sql/dictionary/db.changelog-27-page_myriad.sql" relativeToChangelogFile="true"/>
-        <sqlFile path="./sql/dictionary/db.changelog-27-page_maget_mulda.sql" relativeToChangelogFile="true"/>
-        <sqlFile path="./sql/dictionary/db.changelog-27-page_roqu.sql" relativeToChangelogFile="true"/>
     </changeSet>
 </databaseChangeLog>

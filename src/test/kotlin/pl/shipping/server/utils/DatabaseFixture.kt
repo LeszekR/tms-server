@@ -7,6 +7,9 @@ import org.springframework.context.annotation.DependsOn
 import org.springframework.stereotype.Component
 import pl.shipping.server.config.security.model.UserRole
 import pl.shipping.server.config.security.service.TokenService
+import pl.shipping.server.feature.dictionary.invoice.model.DictionaryInvoiceEntryCategory
+import pl.shipping.server.feature.dictionary.invoice.repository.DictionaryFormPrintFieldIngredientRepository
+import pl.shipping.server.feature.dictionary.invoice.repository.DictionaryInvoiceCategoryRepository
 import pl.shipping.server.feature.location.model.City
 import pl.shipping.server.feature.location.model.CityToZipCode
 import pl.shipping.server.feature.location.model.Country
@@ -15,9 +18,6 @@ import pl.shipping.server.feature.location.repository.CityRepository
 import pl.shipping.server.feature.location.repository.CityToZipCodeRepository
 import pl.shipping.server.feature.location.repository.CountryRepository
 import pl.shipping.server.feature.location.repository.ZipCodeRepository
-import pl.shipping.server.feature.money.model.CompanyBank
-import pl.shipping.server.feature.money.model.Currency
-import pl.shipping.server.feature.money.model.InvoiceExchangeType
 import pl.shipping.server.feature.money.repository.CompanyBankRepository
 import pl.shipping.server.feature.money.repository.CurrencyRepository
 import pl.shipping.server.feature.money.repository.InvoiceExchangeTypeRepository
@@ -42,7 +42,6 @@ import pl.shipping.server.feature.user.internal.employee.repository.UserPermissi
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.stream.IntStream
-import java.util.stream.Stream
 
 @DependsOn("authenticationService") //make sure auth checks roles
 @Component
@@ -60,6 +59,8 @@ class DatabaseFixture(
     private val cityToZipCodeRepository: CityToZipCodeRepository,
     private val countryRepository: CountryRepository,
     private val customerRepository: CustomerRepository,
+    private val dictionaryInvoiceCategoryRepository: DictionaryInvoiceCategoryRepository,
+    private val dictionaryFormPrintFieldIngredientRepository: DictionaryFormPrintFieldIngredientRepository,
     private val shipmentTypeRepository: ShipmentTypeRepository,
     private val shipmentOrderRepository: ShipmentOrderRepository,
     private val shipmentTransportRepository: ShipmentTransportRepository,
@@ -76,10 +77,10 @@ class DatabaseFixture(
         insertUserForEachRole()
         insertDeletedUser()
         insertLocationData()
-        insertFinancialData()
         insertDrivers()
         insertContractors()
         insertShipmentTypes()
+        insertDictionaryInvoiceCategories()
     }
 
     private fun insertShipmentTypes() {
@@ -143,13 +144,13 @@ class DatabaseFixture(
         return employeeRepository.save(prepareEmployee(userRole).copy(deactivated = true))
     }
 
-    private fun insertFinancialData() {
-        Stream.of("PLN", "EUR", "SEK", "GBP")
-            .map { Currency(name = it) }
-            .forEach { currencyRepository.save(it) }
-        companyBankRepository.save(CompanyBank(id = 2, name = "Citi"))
-        invoiceExchangeTypeRepository.save(InvoiceExchangeType(name = "waluta"))
-    }
+//    private fun insertFinancialData() {
+//        Stream.of("PLN", "EUR", "SEK", "GBP")
+//            .map { Currency(name = it) }
+//            .forEach { currencyRepository.save(it) }
+//        companyBankRepository.save(CompanyBank(id = 2, name = "Citi"))
+//        invoiceExchangeTypeRepository.save(InvoiceExchangeType(name = "waluta"))
+//    }
 
     private fun insertDrivers() {
         IntStream.rangeClosed(1, 2)
@@ -216,7 +217,20 @@ class DatabaseFixture(
             transportCurrencyDate = "asd",
         )
 
-        return  customerRepository.save(customer)
+        return customerRepository.save(customer)
+    }
+
+
+    private fun insertDictionaryInvoiceCategories() {
+        IntStream.rangeClosed(1, 3)
+            .mapToObj {
+                DictionaryInvoiceEntryCategory(
+                    name = "category of costs $it",
+                    isSale = false,
+                    bookkeepingAccount = "401-55-$it"
+                )
+            }
+            .forEach { dictionaryInvoiceCategoryRepository.save(it) }
     }
 
     @Transactional
@@ -225,11 +239,10 @@ class DatabaseFixture(
         val shipmentOrder = shipmentOrderRepository.save(ShipmentOrder(type = ShipmentType.trp, customerId = customerId))
 
         /*
-        *
         * select  from zlecenie_trp where nr_zlec_naszego = 1904944;
         * FK -> id_zlec = 16960, PK nr_zlec_naszego= 1904944
         * select * from zlecenie where id = 16960;
-        *shipmentTransportRepository.save(ShipmentTransport(shipmentOrderId = 456, market = faker.commerce().productName()))
+        * shipmentTransportRepository.save(ShipmentTransport(shipmentOrderId = 456, market = faker.commerce().productName()))
         * */
         val shipmentTransport = ShipmentTransport(id = shipmentOrder.id!!, shipmentOrderId = shipmentOrder.id!!, market = faker.commerce().productName(),)
         shipmentTransportRepository.save(shipmentTransport)

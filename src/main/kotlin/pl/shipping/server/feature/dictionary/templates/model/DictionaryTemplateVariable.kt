@@ -19,6 +19,9 @@ data class DictionaryTemplateVariable(
     @JoinColumn(name = "formprint_field_id", nullable = false)
     val formPrintField: DictionaryGroup,
 
+    @Column(name = "formprint_field_ingredient_id")
+    val formprintFieldIngredientId: Int?,
+
     @Column(name = "customer_id")
-    val customerId: Int
+    val customerId: Int?
 )

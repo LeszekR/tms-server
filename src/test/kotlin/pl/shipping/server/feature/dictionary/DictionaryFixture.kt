@@ -21,11 +21,15 @@ class DictionaryFixture(
     private val customerShipmentDictionaryRepository: CustomerShipmentDictionaryRepository
 ) {
 
+
     companion object {
+        var textIndex = 0
+
         fun createText(): DictionaryText {
+            textIndex ++
             val text = DictionaryText(
-                textEn = DatabaseFixture.faker.text().text(),
-                textPl = DatabaseFixture.faker.text().text()
+                textPl = DatabaseFixture.faker.text().text() + textIndex,
+                textEn = DatabaseFixture.faker.text().text() + textIndex,
             )
             return text
         }
@@ -50,7 +54,11 @@ class DictionaryFixture(
         val group = groupRepository.findAll().first()
         val text = createText()
 
-        return DictionaryTemplateVariable(dictionaryText = text, formPrintField = group, customerId = customer.id!!)
+        return DictionaryTemplateVariable(
+            dictionaryText = text,
+            formPrintField = group,
+            customerId = customer.id!!,
+            formprintFieldIngredientId = 1)
     }
 
     @Transactional
@@ -61,6 +69,6 @@ class DictionaryFixture(
 
     fun prepareCustomerShipmentDictionary(customer: Customer): CustomerShipmentDictionary {
         val text = createText()
-        return CustomerShipmentDictionary(dictionaryText = text, customerId = customer.id!!)
+        return CustomerShipmentDictionary(dictionaryText = text, customerId = customer.id!!, fieldIngredientId = 1)
     }
 }

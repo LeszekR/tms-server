@@ -69,7 +69,7 @@ class InvoiceDictionaryControllerTest : IntegrationTest() {
         val initialTextCount = textRepository.count()
 
         val newToSave =
-            SalesInvoiceDictionary(dictionaryText = DictionaryFixture.createText(), accountAssign = "assigned")
+            SalesInvoiceDictionary(dictionaryText = DictionaryFixture.createText(), invoiceEntryCategory = 2)
 
         //when
         apiHelper.postRequest(salesUrl, newToSave, boss)
@@ -132,7 +132,7 @@ class InvoiceDictionaryControllerTest : IntegrationTest() {
         //given
         val initialDbCount = costRepository.count()
         val newToSave =
-            CostInvoiceDictionary(dictionaryText = DictionaryFixture.createText(), accountAssign = "assigned")
+            CostInvoiceDictionary(dictionaryText = DictionaryFixture.createText(), invoiceEntryCategory = 2)
 
         //when
         apiHelper.postRequest(costsUrl, newToSave, boss)
