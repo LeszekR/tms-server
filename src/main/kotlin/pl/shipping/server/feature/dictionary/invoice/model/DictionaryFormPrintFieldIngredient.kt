@@ -3,7 +3,7 @@ package pl.shipping.server.feature.dictionary.invoice.model
 import jakarta.persistence.*
 
 @Entity
-@Table(name = "dictionary_enm_formprint_field_ingredient")
+@Table(name = "dictionary_formprint_field_ingredient")
 data class DictionaryFormPrintFieldIngredient(
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
