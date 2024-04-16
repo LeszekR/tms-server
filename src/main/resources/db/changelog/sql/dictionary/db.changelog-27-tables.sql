@@ -9,7 +9,7 @@ DROP TABLE IF EXISTS  public.dictionary_formprint_text_variable ;
 DROP TABLE IF EXISTS  public.dictionary_formprint_text_fixed ;
 DROP TABLE IF EXISTS  public.dictionary_text ;
 DROP FUNCTION IF EXISTS public.dictionary_text_md5(VARCHAR) ;
-DROP TABLE IF EXISTS  public.dictionary_enm_formprint_field_ingredient ;
+DROP TABLE IF EXISTS  public.dictionary_formprint_field_ingredient ;
 DROP TABLE IF EXISTS  public.dictionary_enm_formprint_field ;
 DROP TABLE IF EXISTS  public.dictionary_enm_formprint ;
 
@@ -40,7 +40,7 @@ formprint_id INTEGER NOT NULL REFERENCES dictionary_enm_formprint,
 name VARCHAR NOT NULL,
 CONSTRAINT "uniq_formprint_name" UNIQUE(formprint_id,name));
 
-CREATE TABLE public.dictionary_enm_formprint_field_ingredient (
+CREATE TABLE public.dictionary_formprint_field_ingredient (
 id SERIAL PRIMARY KEY,
 formprint_field_id INTEGER NOT NULL REFERENCES dictionary_enm_formprint_field,
 name VARCHAR NOT NULL,
@@ -74,7 +74,7 @@ CREATE TABLE public.dictionary_formprint_text_variable (
 id SERIAL PRIMARY KEY,
 dictionary_text_id INTEGER NOT NULL REFERENCES dictionary_text,
 formprint_field_id INTEGER NOT NULL REFERENCES dictionary_enm_formprint_field,
-formprint_field_ingredient_id INTEGER DEFAULT 0 REFERENCES dictionary_enm_formprint_field_ingredient,
+formprint_field_ingredient_id INTEGER DEFAULT 0 REFERENCES dictionary_formprint_field_ingredient,
 customer_id INTEGER DEFAULT 0 REFERENCES public.klient,
 CONSTRAINT "uniq_textvariable" UNIQUE(dictionary_text_id),
 CONSTRAINT "uniq_text_field_ingredient_customer" UNIQUE(dictionary_text_id,formprint_field_id,formprint_field_ingredient_id,customer_id));
@@ -83,14 +83,14 @@ CREATE TABLE public.dictionary_ordertrp_extra_page (
 id SERIAL PRIMARY KEY,
 dictionary_text_id INTEGER NOT NULL REFERENCES dictionary_text,
 customer_id INTEGER REFERENCES public.klient,
-formprint_field_ingredient_id INTEGER DEFAULT 0 REFERENCES dictionary_enm_formprint_field_ingredient,
+formprint_field_ingredient_id INTEGER DEFAULT 0 REFERENCES dictionary_formprint_field_ingredient,
 CONSTRAINT "uniq_text_customer_ingredient" UNIQUE(dictionary_text_id,customer_id,formprint_field_ingredient_id));
 
 CREATE TABLE public.dictionary_inv_entry_category (
 id SERIAL PRIMARY KEY,
 name VARCHAR(40) NOT NULL,
 is_sale BOOLEAN NOT NULL,
-account_assign VARCHAR NOT NULL,
+bookkeeping_account VARCHAR NOT NULL,
 CONSTRAINT "uniq_categoryname" UNIQUE (name));
 
 CREATE TABLE public.dictionary_inv_entry_sale (

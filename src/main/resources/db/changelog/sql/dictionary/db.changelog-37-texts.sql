@@ -23,8 +23,8 @@ ALTER SEQUENCE dictionary_formprint_text_fixed_id_seq RESTART WITH 1;
 DELETE FROM dictionary_text;
 ALTER SEQUENCE dictionary_text_id_seq RESTART WITH 1;
 
-DELETE FROM dictionary_enm_formprint_field_ingredient;
-ALTER SEQUENCE dictionary_enm_formprint_field_ingredient_id_seq RESTART WITH 1;
+DELETE FROM dictionary_formprint_field_ingredient;
+ALTER SEQUENCE dictionary_formprint_field_ingredient_id_seq RESTART WITH 1;
 
 DELETE FROM dictionary_enm_formprint_field;
 ALTER SEQUENCE dictionary_enm_formprint_field_id_seq RESTART WITH 1;
@@ -72,14 +72,14 @@ INSERT INTO dictionary_enm_formprint_field (formprint_id,name) VALUES
 (9, 'invoice-cost-entry');
 
 --  DICTIONARY INVOICE ENTRY CATEGORY
-INSERT INTO dictionary_inv_entry_category (name,account_assign,is_sale) VALUES
+INSERT INTO dictionary_inv_entry_category (name,bookkeeping_account,is_sale) VALUES
 ('transport ładunku','703-2-30',true),
 ('inne przychody operac.','761-10',true),
 ('inne','7',true);
 
 
 -- FORM FIELD INGREDIENT (family of optional texts in this place)
-INSERT INTO dictionary_enm_formprint_field_ingredient (formprint_field_id,name) VALUES
+INSERT INTO dictionary_formprint_field_ingredient (formprint_field_id,name) VALUES
 (17, 'MAIL_TRP_TEMAT'),
 (17, 'MAIL_TRP_TEMAT_ANULACJA'),
 (17, 'MAIL_TRP_TEMAT_KOREKTA'),

@@ -15,7 +15,7 @@ data class DictionaryInvoiceEntryCategory(
     @Column(name = "is_sale", nullable = false)
     val isSale: Boolean,
 
-    @Column(name = "account_assign", nullable = false, unique = false)
+    @Column(name = "bookkeeping_account", nullable = false, unique = false)
     val bookkeepingAccount: String
 )
 

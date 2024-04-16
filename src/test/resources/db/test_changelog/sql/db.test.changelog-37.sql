@@ -35,7 +35,7 @@ INSERT INTO dictionary_ordertrp_extra_page (dictionary_text_id,customer_id,formp
 
 -- ========= FORM FIELD INGREDIENTS =================================================================================
 -- FORM FIELD INGREDIENT (family of optional texts in this place)
-INSERT INTO dictionary_enm_formprint_field_ingredient (formprint_field_id,name) VALUES
+INSERT INTO dictionary_formprint_field_ingredient (formprint_field_id,name) VALUES
 (12, 'klient czystość naczepy'),
 (12, 'klient edscha'),
 (13, 'neutralizacja'),
