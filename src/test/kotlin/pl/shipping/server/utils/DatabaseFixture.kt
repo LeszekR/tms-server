@@ -10,6 +10,9 @@ import pl.shipping.server.config.security.service.TokenService
 import pl.shipping.server.feature.dictionary.invoice.model.DictionaryInvoiceEntryCategory
 import pl.shipping.server.feature.dictionary.invoice.repository.DictionaryFormPrintFieldIngredientRepository
 import pl.shipping.server.feature.dictionary.invoice.repository.DictionaryInvoiceCategoryRepository
+import pl.shipping.server.feature.finances.money.repository.CompanyBankRepository
+import pl.shipping.server.feature.finances.money.repository.CurrencyRepository
+import pl.shipping.server.feature.finances.money.repository.InvoiceExchangeTypeRepository
 import pl.shipping.server.feature.location.model.City
 import pl.shipping.server.feature.location.model.CityToZipCode
 import pl.shipping.server.feature.location.model.Country
@@ -18,9 +21,6 @@ import pl.shipping.server.feature.location.repository.CityRepository
 import pl.shipping.server.feature.location.repository.CityToZipCodeRepository
 import pl.shipping.server.feature.location.repository.CountryRepository
 import pl.shipping.server.feature.location.repository.ZipCodeRepository
-import pl.shipping.server.feature.money.repository.CompanyBankRepository
-import pl.shipping.server.feature.money.repository.CurrencyRepository
-import pl.shipping.server.feature.money.repository.InvoiceExchangeTypeRepository
 import pl.shipping.server.feature.transport.model.ShipmentOrder
 import pl.shipping.server.feature.transport.model.ShipmentTransport
 import pl.shipping.server.feature.transport.model.ShipmentType

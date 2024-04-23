@@ -11,4 +11,5 @@ class WebClientConfig {
     fun webClient(): WebClient {
         return WebClient.create()
     }
+
 }

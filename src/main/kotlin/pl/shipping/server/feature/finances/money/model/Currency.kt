@@ -1,4 +1,4 @@
-package pl.shipping.server.feature.money.model
+package pl.shipping.server.feature.finances.money.model
 
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
