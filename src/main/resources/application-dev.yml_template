@@ -34,3 +34,6 @@ api:
     url: https://wl-api.mf.gov.pl/api/search/nips/
     queryMaxSize: 5
   vies: TODO
+  nbp:
+    url: http://api.nbp.pl/api
+    schedule: "0 30 8,12 ? * MON-FRI"

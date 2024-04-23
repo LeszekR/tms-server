@@ -1,0 +1,6 @@
+package pl.shipping.server.feature.finances.money.repository
+
+import org.springframework.data.jpa.repository.JpaRepository
+import pl.shipping.server.feature.finances.money.model.Currency
+
+interface CurrencyRepository: JpaRepository<Currency, String>

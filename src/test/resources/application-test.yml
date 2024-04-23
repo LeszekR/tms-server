@@ -20,6 +20,9 @@ security:
     daysExpires: 1
 api:
   whitelist:
-    url:  http://localhost:8081/nips/
+    url: http://localhost:8081/nips/
     queryMaxSize: 5
   vies: TODO
+  nbp:
+    url: http://api.nbp.pl/api
+    schedule: "0 0 1 * * ?"
