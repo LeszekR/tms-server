@@ -55,7 +55,6 @@ class ExchangeRateService(
         return LocalDate.of(LocalDate.now().year, 1, 1)
     }
 
-
     /**
      * This is the most confusing part....
      * A table consists only of field called `effective date` which we treat as `trading date`
@@ -67,22 +66,22 @@ class ExchangeRateService(
         val cTableMappedByTradingDate = tableC.associateBy { it.tradingDate }
 
         val merged = tableA.map { aData ->
-            val cData = cTableMappedByTradingDate[aData.effectiveDate]!!
+            val cData = cTableMappedByTradingDate[aData.effectiveDate]
 
             val aRates = aData.getRequiredRates()
-            val cRates = cData.getRequiredRates()
+            val cRates = cData?.getRequiredRates()
 
             ExchangeRate(
                 aNumber = aData.tableNumber,
-                cNumber = cData.tableNumber,
-                effectiveDate = cData.effectiveDate,
-                tradingDate= aData.effectiveDate,
+                cNumber = cData?.tableNumber,
+                tradingDate = aData.effectiveDate,
+                effectiveDate = cData?.effectiveDate ?: aData.effectiveDate.plusDays(1L),
                 aEurPln = extractValue(aRates, NbpCurrency.EUR, NbpTable.A),
                 aGbpPln = extractValue(aRates, NbpCurrency.GBP, NbpTable.A),
                 aSekPln = extractValue(aRates, NbpCurrency.SEK, NbpTable.A),
-                cEurPln = extractValue(cRates, NbpCurrency.EUR, NbpTable.C),
-                cGbpPln = extractValue(cRates, NbpCurrency.GBP, NbpTable.C),
-                cSekPln = extractValue(cRates, NbpCurrency.SEK, NbpTable.C),
+                cEurPln = cRates?.let { extractValue(cRates, NbpCurrency.EUR, NbpTable.C) },
+                cGbpPln = cRates?.let { extractValue(cRates, NbpCurrency.GBP, NbpTable.C) },
+                cSekPln = cRates?.let { extractValue(cRates, NbpCurrency.SEK, NbpTable.C) },
             )
         }
 
