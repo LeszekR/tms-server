@@ -46,7 +46,7 @@ class ExchangeRateService(
      * 3. Check for anything after last available record
      * */
     private fun determineRangeStart(): LocalDate {
-        exchangeRateRepository.findTopBycNumberIsNull()
+        exchangeRateRepository.findTopBycNumberIsNullOrderByEffectiveDate()
             ?.let { return it.tradingDate }
 
         exchangeRateRepository.findTopByOrderByEffectiveDateDesc()
