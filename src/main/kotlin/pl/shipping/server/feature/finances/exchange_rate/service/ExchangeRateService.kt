@@ -85,7 +85,7 @@ class ExchangeRateService(
             )
         }
 
-        return exchangeRateRepository.saveAll(merged)
+        return exchangeRateRepository.saveAll(merged).sortedByDescending { it.tradingDate }
     }
 
     private fun extractValue(

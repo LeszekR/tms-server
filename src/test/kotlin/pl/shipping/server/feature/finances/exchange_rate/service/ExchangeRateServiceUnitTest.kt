@@ -47,7 +47,7 @@ class ExchangeRateServiceUnitTest {
 
         val mockDbEntry = prepareData(tradingDate, effectiveDate)
 
-        `when`(exchangeRateRepository.findTopBycNumberIsNull())
+        `when`(exchangeRateRepository.findTopBycNumberIsNullOrderByEffectiveDate())
             .thenReturn(mockDbEntry)
 
         `when`(exchangeRateApi.getTableForRange(mockDbEntry.tradingDate, today, NbpTable.A))
