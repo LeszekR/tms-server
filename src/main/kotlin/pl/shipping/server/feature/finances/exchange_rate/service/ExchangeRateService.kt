@@ -4,6 +4,7 @@ import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.stereotype.Service
+import pl.shipping.server.config.exception.throwables.ValidationException
 import pl.shipping.server.feature.finances.exchange_rate.api.ExchangeRateApi
 import pl.shipping.server.feature.finances.exchange_rate.dto.api.NbpRateDto
 import pl.shipping.server.feature.finances.exchange_rate.dto.api.NbpTableResultDto
@@ -62,7 +63,10 @@ class ExchangeRateService(
      *   "our" tradingDate  ===>  Table A effectiveDate
      *   "our" effectiveDate  ===>  Table C effectiveDate
      * */
-    private fun mergeDataFromTwoNbpTables(tableA: List<NbpTableResultDto>, tableC: List<NbpTableResultDto>): List<ExchangeRate> {
+    private fun mergeDataFromTwoNbpTables(
+        tableA: List<NbpTableResultDto>,
+        tableC: List<NbpTableResultDto>
+    ): List<ExchangeRate> {
         val cTableMappedByTradingDate = tableC.associateBy { it.tradingDate }
 
         val merged = tableA.map { aData ->
@@ -102,7 +106,22 @@ class ExchangeRateService(
         return exchangeRateRepository.findByTradingDateAfterOrderByTradingDateDesc(from)
     }
 
-    fun upsert(rate: ExchangeRate): ExchangeRate {
+    fun save(rate: ExchangeRate): ExchangeRate {
+        checkForDuplicatedDates(rate)
+        return exchangeRateRepository.save(rate)
+    }
+
+    private fun checkForDuplicatedDates(rate: ExchangeRate) {
+        if (exchangeRateRepository.countByEffectiveDate(rate.effectiveDate) > 0) {
+            throw ValidationException(mapOf("effectiveDate" to ValidationException.DUPLICATED_VALUE_MESSAGE_PL))
+        }
+
+        if (exchangeRateRepository.countByTradingDate(rate.tradingDate) > 0) {
+            throw ValidationException(mapOf("tradingDate" to ValidationException.DUPLICATED_VALUE_MESSAGE_PL))
+        }
+    }
+
+    fun update(rate: ExchangeRate): ExchangeRate {
         return exchangeRateRepository.save(rate)
     }
 }

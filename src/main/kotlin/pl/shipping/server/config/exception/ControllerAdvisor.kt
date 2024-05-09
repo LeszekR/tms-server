@@ -9,6 +9,9 @@ import org.springframework.http.ResponseEntity
 import org.springframework.security.access.AccessDeniedException
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.RestControllerAdvice
+import pl.shipping.server.config.exception.throwables.ClientException
+import pl.shipping.server.config.exception.throwables.ServerException
+import pl.shipping.server.config.exception.throwables.ValidationException
 import pl.shipping.server.config.security.exception.AuthenticationException
 
 @RestControllerAdvice
@@ -27,8 +30,13 @@ class ControllerAdvisor {
     }
 
     @ExceptionHandler(DataIntegrityViolationException::class)
-    fun handleAuthorisationException(exception: DataIntegrityViolationException): ResponseEntity<String> {
+    fun handleJpaException(exception: DataIntegrityViolationException): ResponseEntity<String> {
         return ResponseEntity.status(HttpStatus.CONFLICT).body((exception.cause as ConstraintViolationException).sqlException.message)
+    }
+
+    @ExceptionHandler(ValidationException::class)
+    fun handleValidationException(exception: ValidationException): ResponseEntity<Map<String, String>> {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(exception.fieldErrors) //TODO think about final solution
     }
 
     @ExceptionHandler(ClientException::class)

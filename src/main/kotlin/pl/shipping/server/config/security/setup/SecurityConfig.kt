@@ -21,13 +21,15 @@ class SecurityConfig {
 
     @Bean
     fun securityFilterChain(
+        @Value("\${springdoc.swagger-ui.path}")
+        swaggerPath: String,
         http: HttpSecurity,
         authenticationService: AuthenticationService,
         corsConfigurationSource: CorsConfigurationSource
     ): SecurityFilterChain {
 
         http.authorizeHttpRequests { it
-                .requestMatchers("/auth/**").permitAll()
+                .requestMatchers("/auth/**", swaggerPath, "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                 .requestMatchers("/**").authenticated()
         }
         http.oauth2ResourceServer {  it.jwt(Customizer.withDefaults()) }

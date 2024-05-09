@@ -15,8 +15,13 @@ class ExchangeRateController(private val exchangeRateService: ExchangeRateServic
     }
 
     @PostMapping
-    fun upsert(@RequestBody rate: ExchangeRate): ExchangeRate {
-        return exchangeRateService.upsert(rate)
+    fun save(@RequestBody rate: ExchangeRate): ExchangeRate {
+        return exchangeRateService.save(rate)
+    }
+
+    @PutMapping
+    fun update(@RequestBody rate: ExchangeRate): ExchangeRate {
+        return exchangeRateService.update(rate)
     }
 
     @PostMapping("refresh")

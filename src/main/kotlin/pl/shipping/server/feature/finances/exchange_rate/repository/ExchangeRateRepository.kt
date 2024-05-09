@@ -7,6 +7,8 @@ import java.time.LocalDate
 interface ExchangeRateRepository: JpaRepository<ExchangeRate, LocalDate> {
 
     fun findTopByOrderByEffectiveDateDesc(): ExchangeRate?
+    fun countByTradingDate(tradingTade: LocalDate): Int
+    fun countByEffectiveDate(effectiveDate: LocalDate): Int
     fun findTopBycNumberIsNullOrderByEffectiveDate(): ExchangeRate?
     fun findByTradingDateAfterOrderByTradingDateDesc(from: LocalDate): List<ExchangeRate>
 }
