@@ -1,4 +1,4 @@
-package pl.shipping.server.config.exception
+package pl.shipping.server.config.exception.throwables
 
 open class ServerException : RuntimeException {
     constructor(message: String) : super(message)

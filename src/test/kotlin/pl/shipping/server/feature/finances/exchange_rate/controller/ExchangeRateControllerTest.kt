@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers
 import pl.shipping.server.IntegrationTest
+import pl.shipping.server.config.exception.throwables.ValidationException
 import pl.shipping.server.feature.finances.exchange_rate.NbpTestHelper
 import pl.shipping.server.feature.finances.exchange_rate.model.ExchangeRate
 import pl.shipping.server.feature.finances.exchange_rate.repository.ExchangeRateRepository
@@ -25,7 +26,6 @@ class ExchangeRateControllerTest : IntegrationTest() {
 
     @Autowired
     lateinit var exchangeRateRepository: ExchangeRateRepository
-
 
     @BeforeEach
     fun prepareData() {
@@ -73,6 +73,40 @@ class ExchangeRateControllerTest : IntegrationTest() {
             .andExpect(MockMvcResultMatchers.jsonPath("$.cNumber", Matchers.`is`(toInsert.cNumber)))
     }
 
+    @Test
+    fun `should trow exception when inserting new rate with duplicated tradingDate`() {
+        //given
+        val existing = exchangeRateRepository.save(NbpTestHelper.prepareCompleteRate(LocalDate.now(), BigDecimal.valueOf(3)))
+        val toInsert = existing.copy(aNumber = "AAAA", cNumber = "CCCC", effectiveDate = LocalDate.now().plusDays(1))
+
+        val initialDbCount = exchangeRateRepository.count()
+
+        //when
+        apiHelper.postRequest(baseUrl, toInsert, caller)
+            .andExpect(MockMvcResultMatchers.status().isBadRequest)
+            .andExpect(MockMvcResultMatchers.jsonPath("$.tradingDate", Matchers.`is`(ValidationException.DUPLICATED_VALUE_MESSAGE_PL)))
+
+        //then
+        assertThat(exchangeRateRepository.count()).isEqualTo(initialDbCount)
+    }
+
+    @Test
+    fun `should trow exception when inserting new rate with duplicated effectiveDate`() {
+        //given
+        val existing = exchangeRateRepository.save(NbpTestHelper.prepareCompleteRate(LocalDate.now(), BigDecimal.valueOf(3)))
+        val toInsert = existing.copy(aNumber = "AAAA", cNumber = "CCCC", tradingDate = LocalDate.now().plusDays(1))
+
+        val initialDbCount = exchangeRateRepository.count()
+
+        //when
+        apiHelper.postRequest(baseUrl, toInsert, caller)
+            .andExpect(MockMvcResultMatchers.status().isBadRequest)
+            .andExpect(MockMvcResultMatchers.jsonPath("$.effectiveDate", Matchers.`is`(ValidationException.DUPLICATED_VALUE_MESSAGE_PL)))
+
+        //then
+        assertThat(exchangeRateRepository.count()).isEqualTo(initialDbCount)
+    }
+
     fun prepareRates(daysBack: Long): List<ExchangeRate> {
         val value = BigDecimal(1)
 
@@ -83,6 +117,4 @@ class ExchangeRateControllerTest : IntegrationTest() {
                 exchangeRateRepository.save(raw)
             }.toList()
     }
-
-
 }

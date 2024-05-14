@@ -1,4 +1,4 @@
-springdoc.swagger-ui.path: swagger-ui.html
+springdoc.swagger-ui.path: /swagger
 logging:
   level:
     root: INFO
