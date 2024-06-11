@@ -41,12 +41,11 @@ class ExchangeRateServiceTest : IntegrationTest() {
         //given
         val tradingDate =  LocalDate.parse("2024-04-15")
         val effectiveDate =  LocalDate.parse("2024-04-16")
-        val someDummyDateThatShouldBeOverriddenByApiResponse = effectiveDate.plusDays(50)
 
         val incomplete = exchangeRateRepository.save(
             ExchangeRate(
                 tradingDate = tradingDate,
-                effectiveDate = someDummyDateThatShouldBeOverriddenByApiResponse,
+                effectiveDate = effectiveDate,
                 aNumber = "074/A/NBP/2024",
                 aSekPln = BigDecimal.valueOf(0.3702),
                 aEurPln = BigDecimal.valueOf(4.2851),
