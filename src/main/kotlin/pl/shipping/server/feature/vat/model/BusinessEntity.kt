@@ -5,4 +5,6 @@ interface BusinessEntity {
     fun getAccountNumber(): String
 
     fun getVatId(): String
+
+    fun getCountryCode(): String
 }

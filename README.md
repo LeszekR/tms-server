@@ -12,6 +12,7 @@
 - [Requirements](#requirements)
 - [How to run locally](#how-to-run-locally)
 - [Liquibase](#liquibase)
+- [External Api](#external-api)
 
 
 ### Intro
@@ -29,14 +30,12 @@ In `src/main/java/resources` lookup for `application-dev.yml_template`. Make a c
 This file is included in the .gitignore, so you can safely put your private setup there like db password without fear of committing the file by mistake.
 
 ### Liquibase
-Wszystkie zmiany bazodanowe muszą być wprowadzone za pomocą liquibase. 
-W katalogu `resources.db.changelog` znajdują się dwa podfoldery: **dev** i **prod**
-Prod zawiera zmiany dla istniejącej, produkcyjnej schemy, dev natomiast zawiera dodatkowo schemę wraz z danymi.
-Changelog dev ma zastosowanie jedynie pod testy integracyjne oraz przygotowanie lokalnego środowiska developerskiego. 
+All database changes must be introduced using Liquibase.
 
-**Dodanie nowej zmiany:**
-1. Katalogu `resources.db.changelog.prod` utwórz nowy plik o nazwie `db.changelog-XX.xml` gdzie `XX` to numer taska z gitlaba.
-2. W utworzonym pliku zawszyj następującą treść:
+
+**Adding a new change:**
+1. In the `resources.db.changelog` directory, create a new file named `db.changelog-XX.xml` where `XX` is the task number from GitLab.
+2. Include the following content in the created file:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <databaseChangeLog
@@ -45,14 +44,21 @@ Changelog dev ma zastosowanie jedynie pod testy integracyjne oraz przygotowanie 
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
 
-    <changeSet id="XX" author="YYY">
+    <changeSet id="XX" author="YY">
         <!--  CHANGES HERE    -->
     </changeSet>
 </databaseChangeLog>
-
 ```
-XX - numer zadania z gitlaba
-YYY - nick autora
+
+XX - task number from GitLab
+YY - author's nickname
+
+3. Add the following line to the `db.changelog-master.xml` file: `<include file="db.changelog-XX.xml" relativeToChangelogFile="true"/>`
 
 
-3. Do pliku `db.changelog-master.xml` dodaj następującą linijkę:  `<include file="db.changelog-XX.xml" relativeToChangelogFile="true"/>`
+### External Api
+#### VIES
+To obtain the key and id one must follow the steps below:
+1. Visit website https://viesapi.eu/vies-rest-api-documentation/ and follow the steps in paragraph "Production service"
+2. In order to use the api one must paste the key and id in the application-dev.yml file under the 
+api.vies.id and api.vies.key.
