@@ -1,6 +1,5 @@
 package pl.shipping.server
 
-import eu.viesapi.client.VIESAPIClient
 import io.zonky.test.db.AutoConfigureEmbeddedDatabase
 import org.junit.jupiter.api.AfterEach
 import org.springframework.beans.factory.annotation.Autowired

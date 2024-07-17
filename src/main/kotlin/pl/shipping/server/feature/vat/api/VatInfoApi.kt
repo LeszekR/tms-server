@@ -10,7 +10,6 @@ import pl.shipping.server.feature.vat.dto.vatinfo.TraderAddressDto
 import pl.shipping.server.feature.vat.dto.vatinfo.ViesResponseDto
 import pl.shipping.server.feature.vat.dto.whitelist.SearchApiResponse
 import pl.shipping.server.feature.vat.dto.whitelist.UserSearchResult
-import pl.shipping.server.feature.vat.exception.NonExistentEntityException
 import pl.shipping.server.feature.vat.model.BusinessEntity
 import java.time.LocalDate
 

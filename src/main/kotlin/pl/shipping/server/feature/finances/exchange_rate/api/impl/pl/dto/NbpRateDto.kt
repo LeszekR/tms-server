@@ -1,4 +1,4 @@
-package pl.shipping.server.feature.finances.exchange_rate.dto.api
+package pl.shipping.server.feature.finances.exchange_rate.api.impl.pl.dto
 
 import com.fasterxml.jackson.annotation.JsonProperty
 

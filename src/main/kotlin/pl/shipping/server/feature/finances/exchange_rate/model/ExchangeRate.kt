@@ -1,45 +1,49 @@
 package pl.shipping.server.feature.finances.exchange_rate.model
 
-import com.fasterxml.jackson.annotation.JsonProperty
-import jakarta.persistence.Column
-import jakarta.persistence.Entity
-import jakarta.persistence.Id
-import java.math.BigDecimal
+import jakarta.persistence.*
+import pl.shipping.server.feature.company.model.Currency
 import java.time.LocalDate
 
 @Entity
 data class ExchangeRate(
-
     @Id
-    @Column(name = "date_trading")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    val id: Int? = null,
+
+    @Enumerated(EnumType.STRING)
+    val currency: Currency,
+
+    val effectiveDate: LocalDate,
+
     val tradingDate: LocalDate,
 
-    @Column(name = "date_effective")
-    val effectiveDate: LocalDate = tradingDate.plusDays(1),
+    val mid: Double,
 
-    @Column(name = "nbp_table_c_number")
-    @get:JsonProperty("cNumber")
-    val cNumber: String? = null,
+    val midCode: String,
 
-    @Column(name = "nbp_table_a_number")
-    @get:JsonProperty("aNumber")
-    val aNumber: String,
+    val bid: Double?,
 
-    @get:JsonProperty("aEurPln")
-    val aEurPln: BigDecimal,
+    val bidCode: String?,
+) {
+    class Builder {
+        private var id: Int? = null
+        private lateinit var currency: Currency
+        private lateinit var effectiveDate: LocalDate
+        private lateinit var tradingDate: LocalDate
+        private var mid: Double = 0.0
+        private lateinit var midCode: String
+        private var bid: Double? = null
+        private var bidCode: String? = null
 
-    @get:JsonProperty("aGbpPln")
-    val aGbpPln: BigDecimal,
+        fun id(id: Int?) = apply { this.id = id }
+        fun currency(currency: Currency) = apply { this.currency = currency }
+        fun effectiveDate(effectiveDate: LocalDate) = apply { this.effectiveDate = effectiveDate }
+        fun tradingDate(tradingDate: LocalDate) = apply { this.tradingDate = tradingDate }
+        fun mid(mid: Double) = apply { this.mid = mid }
+        fun midCode(midCode: String) = apply { this.midCode = midCode }
+        fun bid(bid: Double?) = apply { this.bid = bid }
+        fun bidCode(bidCode: String?) = apply { this.bidCode = bidCode }
 
-    @get:JsonProperty("aSekPln")
-    val aSekPln: BigDecimal,
-
-    @get:JsonProperty("cEurPln")
-    val cEurPln: BigDecimal? = null,
-
-    @get:JsonProperty("cGbpPln")
-    val cGbpPln: BigDecimal? = null,
-
-    @get:JsonProperty("cSekPln")
-    val cSekPln: BigDecimal? = null,
-)
+        fun build() = ExchangeRate(id, currency, effectiveDate, tradingDate, mid, midCode, bid, bidCode)
+    }
+}
