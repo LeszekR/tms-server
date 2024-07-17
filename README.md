@@ -62,3 +62,11 @@ To obtain the key and id one must follow the steps below:
 1. Visit website https://viesapi.eu/vies-rest-api-documentation/ and follow the steps in paragraph "Production service"
 2. In order to use the api one must paste the key and id in the application-dev.yml file under the 
 api.vies.id and api.vies.key.
+
+#### Exchange Rate
+
+For now exchange rate values are fetched from `Narodowy Bank Polski` (NBP) which is valid for Poland based users.
+In order to use other sources of exchange rate please do the following:
+
+1. Add new `SupportedCountry` enum value that will correspond to origin of introduced api.
+2. Find `ExchangeRateApi` and create new class that will implement it. Lookup `NbpExchangeRateApi` for reference.

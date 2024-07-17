@@ -1,0 +1,33 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="50_exchange_rate_flexible" author="macfol">
+        <dropTable tableName="exchange_rate" ifExists="true" cascade="true"/>
+
+        <createTable tableName="exchange_rate">
+            <column name="id" type="INT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="currency" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="effective_date" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="trading_date" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="mid" type="DOUBLE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="mid_code" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="bid" type="DOUBLE"/>
+            <column name="bid_code" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>

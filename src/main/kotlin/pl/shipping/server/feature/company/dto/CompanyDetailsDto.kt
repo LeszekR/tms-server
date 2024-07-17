@@ -8,10 +8,13 @@ class CompanyDetailsDto(
     val foreignCurrenciesUsed: List<Currency>,
     val contractor: Contractor,
 ) {
-    fun getCountry(): SupportedCountry? {
+    fun getCountry(): SupportedCountry {
         return contractor.office
             ?.cityToZipCode?.zipCode
             ?.country?.countryCode
             ?.let { SupportedCountry.values[it] }
+
+        //PL by default TODO #49
+            ?: SupportedCountry.PL
     }
 }

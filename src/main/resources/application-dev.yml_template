@@ -33,10 +33,11 @@ api:
   whitelist:
     url: https://wl-api.mf.gov.pl/api/search/nips/
     queryMaxSize: 5
-    vies:
-      key: test_key
-      id: test_id
-      url: https://viesapi.eu/api-test
-  nbp:
-    url: http://api.nbp.pl/api
+  vies:
+    key: test_key
+    id: test_id
+    url: https://viesapi.eu/api-test
+  exchange-rate:
     schedule: "0 30 8,12 ? * MON-FRI"
+    nbp:
+      url: http://api.nbp.pl/api

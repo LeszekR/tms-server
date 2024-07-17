@@ -43,9 +43,9 @@ class ApiHelper {
         return makeCall(call, requestorRole = requestorRole)
     }
 
-    fun postRequest(path: String, content: Any? = null, employee: Employee?): ResultActions {
+    fun postRequest(path: String, requestBody: Any? = null, employee: Employee?): ResultActions {
         val call = MockMvcRequestBuilders.post(path)
-        content?.let {addRequestBody(it, call) }
+        requestBody?.let { addRequestBody(it, call) }
         return makeCall(call, caller = employee)
     }
 

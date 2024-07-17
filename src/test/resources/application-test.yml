@@ -26,6 +26,8 @@ api:
     key: test_key
     id: test_id
     url: https://viesapi.eu/api-test
-  nbp:
-    url: http://api.nbp.pl/api
+  exchange-rate:
     schedule: "0 0 1 * * ?"
+    nbp:
+      url: http://api.nbp.pl/api
+
